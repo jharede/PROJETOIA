@@ -491,7 +491,7 @@ document.getElementById('btnVoz').onclick = async () => {
   const p = '/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent';
   
   const cacheBuster = Date.now();
-  const ws = new WebSocket(`wss://https://googleapis.com{apiKey}`);
+  const ws = new WebSocket(`wss://${h}${p}?key=${key}`);
   
   ws.onopen = async () => {
     try {
