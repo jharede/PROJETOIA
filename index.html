@@ -53,58 +53,59 @@
   .dot { width: 9px; height: 9px; border-radius: 50%; background: #94a3b8; transition: all 0.3s ease; }
   .dot.on { background: #10b981; box-shadow: 0 0 10px #10b981; }
 
-  /* Scrollbar Custom */
   #pipocaCode::-webkit-scrollbar { width: 6px; height: 6px; }
   #pipocaCode::-webkit-scrollbar-track { background: #020617; }
   #pipocaCode::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
   #pipocaCode::-webkit-scrollbar-thumb:hover { background: #475569; }
 
-  /* Grid de Widgets Individuais por Agente */
   .agent-widgets-group {
     position: fixed;
-    bottom: 15px;
+    bottom: 20px;
     left: 50%;
     transform: translateX(-50%);
     width: 95%;
-    max-width: 1000px;
+    max-width: 550px;
     z-index: 999999;
     display: none;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 10px;
+    gap: 8px;
     pointer-events: none;
   }
   .mini-widget {
     pointer-events: auto;
-    width: 310px;
+    width: 155px;
     background: rgba(15, 23, 42, 0.90);
     backdrop-filter: blur(12px);
     border: 1px solid rgba(255, 255, 255, 0.15);
     border-radius: 8px;
-    padding: 10px;
+    padding: 8px;
     color: #f8fafc;
     font-family: 'Segoe UI', monospace;
     box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+    cursor: pointer;
+    transition: transform 0.2s;
   }
+  .mini-widget:hover { transform: scale(1.02); }
   .mini-widget .header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: 10px;
+    font-size: 9px;
     font-weight: bold;
     text-transform: uppercase;
-    margin-bottom: 4px;
+    margin-bottom: 3px;
     letter-spacing: 0.5px;
   }
   .mini-widget .title {
-    font-size: 12px;
+    font-size: 11px;
     font-weight: bold;
-    margin-bottom: 6px;
+    margin-bottom: 5px;
   }
   .mini-widget .progress-container {
     background: #020617;
-    height: 5px;
-    border-radius: 3px;
+    height: 4px;
+    border-radius: 2px;
     overflow: hidden;
     border: 1px solid rgba(255,255,255,0.1);
   }
@@ -116,8 +117,8 @@
   .mini-widget .footer {
     display: flex;
     justify-content: space-between;
-    font-size: 10px;
-    margin-top: 6px;
+    font-size: 9px;
+    margin-top: 5px;
     color: #94a3b8;
   }
 </style>
@@ -135,56 +136,58 @@
       <button class="pill-btn" type="button" style="padding:4px 10px;font-size:11px" onclick="copiarCodigoPipoca()">Copiar</button>
     </div>
   </header>
-  <pre id="pipocaCode">// Peça ao Pipoca por voz ou clique em "+ Anexar" para enviar um arquivo...</pre>
+  <pre id="pipocaCode">// Peça ao Pipoca por voz ou clique em "+ Anexar" para enviar um arquivo...
+
+// WIDGETS CONFIGURADOS PARA: TAREFA 1, 2 E 3</pre>
 </div>
 
-<!-- GRUPOS DE 3 WIDGETS POR AGENTE -->
+<!-- WIDGETS POR AGENTE (Aguardando Tarefa) -->
 <div id="widgets-cronos" class="agent-widgets-group">
-  <div class="mini-widget" style="border-color: #60a5fa;"><div class="header" style="color: #60a5fa;"><span>[CRONOS] 1/3</span></div><div class="title">Análise de Novos Imóveis</div><div class="progress-container"><div class="progress-bar" style="background:#60a5fa; width:80%;"></div></div><div class="footer"><span>Status</span><span>80% Concluído</span></div></div>
-  <div class="mini-widget" style="border-color: #60a5fa;"><div class="header" style="color: #60a5fa;"><span>[CRONOS] 2/3</span></div><div class="title">Mapeamento de Zoneamento</div><div class="progress-container"><div class="progress-bar" style="background:#60a5fa; width:45%;"></div></div><div class="footer"><span>Status</span><span>45% Concluído</span></div></div>
-  <div class="mini-widget" style="border-color: #60a5fa;"><div class="header" style="color: #60a5fa;"><span>[CRONOS] 3/3</span></div><div class="title">Auditoria de Novos CNPJs</div><div class="progress-container"><div class="progress-bar" style="background:#60a5fa; width:100%;"></div></div><div class="footer"><span>Status</span><span>Concluído</span></div></div>
+  <div class="mini-widget" onclick="concluirTarefa('cronos', 0)" style="border-color: #60a5fa;"><div class="header" style="color: #60a5fa;"><span>TAREFA 1</span></div><div class="title">Aguardando tarefa</div><div class="progress-container"><div class="progress-bar" style="background:#60a5fa; width:0%;"></div></div><div class="footer"><span>Status</span><span>0%</span></div></div>
+  <div class="mini-widget" onclick="concluirTarefa('cronos', 1)" style="border-color: #60a5fa;"><div class="header" style="color: #60a5fa;"><span>TAREFA 2</span></div><div class="title">Aguardando tarefa</div><div class="progress-container"><div class="progress-bar" style="background:#60a5fa; width:0%;"></div></div><div class="footer"><span>Status</span><span>0%</span></div></div>
+  <div class="mini-widget" onclick="concluirTarefa('cronos', 2)" style="border-color: #60a5fa;"><div class="header" style="color: #60a5fa;"><span>TAREFA 3</span></div><div class="title">Aguardando tarefa</div><div class="progress-container"><div class="progress-bar" style="background:#60a5fa; width:0%;"></div></div><div class="footer"><span>Status</span><span>0%</span></div></div>
 </div>
 
 <div id="widgets-titan" class="agent-widgets-group">
-  <div class="mini-widget" style="border-color: #38bdf8;"><div class="header" style="color: #38bdf8;"><span>[TITAN] 1/3</span></div><div class="title">Processamento de Agenda</div><div class="progress-container"><div class="progress-bar" style="background:#38bdf8; width:70%;"></div></div><div class="footer"><span>Status</span><span>70% Concluído</span></div></div>
-  <div class="mini-widget" style="border-color: #38bdf8;"><div class="header" style="color: #38bdf8;"><span>[TITAN] 2/3</span></div><div class="title">Gestão de Lembretes VIP</div><div class="progress-container"><div class="progress-bar" style="background:#38bdf8; width:30%;"></div></div><div class="footer"><span>Status</span><span>30% Concluído</span></div></div>
-  <div class="mini-widget" style="border-color: #38bdf8;"><div class="header" style="color: #38bdf8;"><span>[TITAN] 3/3</span></div><div class="title">Filtro de E-mails Urgentes</div><div class="progress-container"><div class="progress-bar" style="background:#38bdf8; width:90%;"></div></div><div class="footer"><span>Status</span><span>90% Concluído</span></div></div>
+  <div class="mini-widget" onclick="concluirTarefa('titan', 0)" style="border-color: #38bdf8;"><div class="header" style="color: #38bdf8;"><span>TAREFA 1</span></div><div class="title">Aguardando tarefa</div><div class="progress-container"><div class="progress-bar" style="background:#38bdf8; width:0%;"></div></div><div class="footer"><span>Status</span><span>0%</span></div></div>
+  <div class="mini-widget" onclick="concluirTarefa('titan', 1)" style="border-color: #38bdf8;"><div class="header" style="color: #38bdf8;"><span>TAREFA 2</span></div><div class="title">Aguardando tarefa</div><div class="progress-container"><div class="progress-bar" style="background:#38bdf8; width:0%;"></div></div><div class="footer"><span>Status</span><span>0%</span></div></div>
+  <div class="mini-widget" onclick="concluirTarefa('titan', 2)" style="border-color: #38bdf8;"><div class="header" style="color: #38bdf8;"><span>TAREFA 3</span></div><div class="title">Aguardando tarefa</div><div class="progress-container"><div class="progress-bar" style="background:#38bdf8; width:0%;"></div></div><div class="footer"><span>Status</span><span>0%</span></div></div>
 </div>
 
 <div id="widgets-atlas" class="agent-widgets-group">
-  <div class="mini-widget" style="border-color: #4ade80;"><div class="header" style="color: #4ade80;"><span>[ATLAS] 1/3</span></div><div class="title">Conciliação Conta Azul</div><div class="progress-container"><div class="progress-bar" style="background:#4ade80; width:60%;"></div></div><div class="footer"><span>Status</span><span>60% Concluído</span></div></div>
-  <div class="mini-widget" style="border-color: #4ade80;"><div class="header" style="color: #4ade80;"><span>[ATLAS] 2/3</span></div><div class="title">Fechamento Fiscal Mensal</div><div class="progress-container"><div class="progress-bar" style="background:#4ade80; width:20%;"></div></div><div class="footer"><span>Status</span><span>20% Concluído</span></div></div>
-  <div class="mini-widget" style="border-color: #4ade80;"><div class="header" style="color: #4ade80;"><span>[ATLAS] 3/3</span></div><div class="title">Balanço Patrimonial</div><div class="progress-container"><div class="progress-bar" style="background:#4ade80; width:100%;"></div></div><div class="footer"><span>Status</span><span>Fechado</span></div></div>
+  <div class="mini-widget" onclick="concluirTarefa('atlas', 0)" style="border-color: #4ade80;"><div class="header" style="color: #4ade80;"><span>TAREFA 1</span></div><div class="title">Aguardando tarefa</div><div class="progress-container"><div class="progress-bar" style="background:#4ade80; width:0%;"></div></div><div class="footer"><span>Status</span><span>0%</span></div></div>
+  <div class="mini-widget" onclick="concluirTarefa('atlas', 1)" style="border-color: #4ade80;"><div class="header" style="color: #4ade80;"><span>TAREFA 2</span></div><div class="title">Aguardando tarefa</div><div class="progress-container"><div class="progress-bar" style="background:#4ade80; width:0%;"></div></div><div class="footer"><span>Status</span><span>0%</span></div></div>
+  <div class="mini-widget" onclick="concluirTarefa('atlas', 2)" style="border-color: #4ade80;"><div class="header" style="color: #4ade80;"><span>TAREFA 3</span></div><div class="title">Aguardando tarefa</div><div class="progress-container"><div class="progress-bar" style="background:#4ade80; width:0%;"></div></div><div class="footer"><span>Status</span><span>0%</span></div></div>
 </div>
 
 <div id="widgets-oraculo" class="agent-widgets-group">
-  <div class="mini-widget" style="border-color: #ec4899;"><div class="header" style="color: #ec4899;"><span>[ORÁCULO] 1/3</span></div><div class="title">Métricas de Vendas</div><div class="progress-container"><div class="progress-bar" style="background:#ec4899; width:85%;"></div></div><div class="footer"><span>Status</span><span>85% Concluído</span></div></div>
-  <div class="mini-widget" style="border-color: #ec4899;"><div class="header" style="color: #ec4899;"><span>[ORÁCULO] 2/3</span></div><div class="title">Rotinas de Estoque</div><div class="progress-container"><div class="progress-bar" style="background:#ec4899; width:50%;"></div></div><div class="footer"><span>Status</span><span>50% Concluído</span></div></div>
-  <div class="mini-widget" style="border-color: #ec4899;"><div class="header" style="color: #ec4899;"><span>[ORÁCULO] 3/3</span></div><div class="title">Análise de Conversão</div><div class="progress-container"><div class="progress-bar" style="background:#ec4899; width:75%;"></div></div><div class="footer"><span>Status</span><span>75% Concluído</span></div></div>
+  <div class="mini-widget" onclick="concluirTarefa('oraculo', 0)" style="border-color: #ec4899;"><div class="header" style="color: #ec4899;"><span>TAREFA 1</span></div><div class="title">Aguardando tarefa</div><div class="progress-container"><div class="progress-bar" style="background:#ec4899; width:0%;"></div></div><div class="footer"><span>Status</span><span>0%</span></div></div>
+  <div class="mini-widget" onclick="concluirTarefa('oraculo', 1)" style="border-color: #ec4899;"><div class="header" style="color: #ec4899;"><span>TAREFA 2</span></div><div class="title">Aguardando tarefa</div><div class="progress-container"><div class="progress-bar" style="background:#ec4899; width:0%;"></div></div><div class="footer"><span>Status</span><span>0%</span></div></div>
+  <div class="mini-widget" onclick="concluirTarefa('oraculo', 2)" style="border-color: #ec4899;"><div class="header" style="color: #ec4899;"><span>TAREFA 3</span></div><div class="title">Aguardando tarefa</div><div class="progress-container"><div class="progress-bar" style="background:#ec4899; width:0%;"></div></div><div class="footer"><span>Status</span><span>0%</span></div></div>
 </div>
 
 <div id="widgets-aegis" class="agent-widgets-group">
-  <div class="mini-widget" style="border-color: #eab308;"><div class="header" style="color: #eab308;"><span>[AEGIS] 1/3</span></div><div class="title">Revisão de Contratos</div><div class="progress-container"><div class="progress-bar" style="background:#eab308; width:40%;"></div></div><div class="footer"><span>Status</span><span>40% Concluído</span></div></div>
-  <div class="mini-widget" style="border-color: #eab308;"><div class="header" style="color: #eab308;"><span>[AEGIS] 2/3</span></div><div class="title">Compliance Trabalhista</div><div class="progress-container"><div class="progress-bar" style="background:#eab308; width:95%;"></div></div><div class="footer"><span>Status</span><span>95% Concluído</span></div></div>
-  <div class="mini-widget" style="border-color: #eab308;"><div class="header" style="color: #eab308;"><span>[AEGIS] 3/3</span></div><div class="title">Atualização Societária</div><div class="progress-container"><div class="progress-bar" style="background:#eab308; width:10%;"></div></div><div class="footer"><span>Status</span><span>Em análise</span></div></div>
+  <div class="mini-widget" onclick="concluirTarefa('aegis', 0)" style="border-color: #eab308;"><div class="header" style="color: #eab308;"><span>TAREFA 1</span></div><div class="title">Aguardando tarefa</div><div class="progress-container"><div class="progress-bar" style="background:#eab308; width:0%;"></div></div><div class="footer"><span>Status</span><span>0%</span></div></div>
+  <div class="mini-widget" onclick="concluirTarefa('aegis', 1)" style="border-color: #eab308;"><div class="header" style="color: #eab308;"><span>TAREFA 2</span></div><div class="title">Aguardando tarefa</div><div class="progress-container"><div class="progress-bar" style="background:#eab308; width:0%;"></div></div><div class="footer"><span>Status</span><span>0%</span></div></div>
+  <div class="mini-widget" onclick="concluirTarefa('aegis', 2)" style="border-color: #eab308;"><div class="header" style="color: #eab308;"><span>TAREFA 3</span></div><div class="title">Aguardando tarefa</div><div class="progress-container"><div class="progress-bar" style="background:#eab308; width:0%;"></div></div><div class="footer"><span>Status</span><span>0%</span></div></div>
 </div>
 
 <div id="widgets-nexus" class="agent-widgets-group">
-  <div class="mini-widget" style="border-color: #f87171;"><div class="header" style="color: #f87171;"><span>[NEXUS] 1/3</span></div><div class="title">Alinhamento Estratégico</div><div class="progress-container"><div class="progress-bar" style="background:#f87171; width:70%;"></div></div><div class="footer"><span>Status</span><span>70% Concluído</span></div></div>
-  <div class="mini-widget" style="border-color: #f87171;"><div class="header" style="color: #f87171;"><span>[NEXUS] 2/3</span></div><div class="title">KPIs de Performance</div><div class="progress-container"><div class="progress-bar" style="background:#f87171; width:60%;"></div></div><div class="footer"><span>Status</span><span>60% Concluído</span></div></div>
-  <div class="mini-widget" style="border-color: #f87171;"><div class="header" style="color: #f87171;"><span>[NEXUS] 3/3</span></div><div class="title">Expansão de Mercado</div><div class="progress-container"><div class="progress-bar" style="background:#f87171; width:35%;"></div></div><div class="footer"><span>Status</span><span>35% Concluído</span></div></div>
+  <div class="mini-widget" onclick="concluirTarefa('nexus', 0)" style="border-color: #f87171;"><div class="header" style="color: #f87171;"><span>TAREFA 1</span></div><div class="title">Aguardando tarefa</div><div class="progress-container"><div class="progress-bar" style="background:#f87171; width:0%;"></div></div><div class="footer"><span>Status</span><span>0%</span></div></div>
+  <div class="mini-widget" onclick="concluirTarefa('nexus', 1)" style="border-color: #f87171;"><div class="header" style="color: #f87171;"><span>TAREFA 2</span></div><div class="title">Aguardando tarefa</div><div class="progress-container"><div class="progress-bar" style="background:#f87171; width:0%;"></div></div><div class="footer"><span>Status</span><span>0%</span></div></div>
+  <div class="mini-widget" onclick="concluirTarefa('nexus', 2)" style="border-color: #f87171;"><div class="header" style="color: #f87171;"><span>TAREFA 3</span></div><div class="title">Aguardando tarefa</div><div class="progress-container"><div class="progress-bar" style="background:#f87171; width:0%;"></div></div><div class="footer"><span>Status</span><span>0%</span></div></div>
 </div>
 
 <div id="widgets-valkiria" class="agent-widgets-group">
-  <div class="mini-widget" style="border-color: #d6b892;"><div class="header" style="color: #d6b892;"><span>[VALKIRIA] 1/3</span></div><div class="title">Gestão de Equipes</div><div class="progress-container"><div class="progress-bar" style="background:#d6b892; width:80%;"></div></div><div class="footer"><span>Status</span><span>80% Concluído</span></div></div>
-  <div class="mini-widget" style="border-color: #d6b892;"><div class="header" style="color: #d6b892;"><span>[VALKIRIA] 2/3</span></div><div class="title">Clima Organizacional</div><div class="progress-container"><div class="progress-bar" style="background:#d6b892; width:50%;"></div></div><div class="footer"><span>Status</span><span>50% Concluído</span></div></div>
-  <div class="mini-widget" style="border-color: #d6b892;"><div class="header" style="color: #d6b892;"><span>[VALKIRIA] 3/3</span></div><div class="title">Folha & Benefícios</div><div class="progress-container"><div class="progress-bar" style="background:#d6b892; width:90%;"></div></div><div class="footer"><span>Status</span><span>90% Concluído</span></div></div>
+  <div class="mini-widget" onclick="concluirTarefa('valkiria', 0)" style="border-color: #d6b892;"><div class="header" style="color: #d6b892;"><span>TAREFA 1</span></div><div class="title">Aguardando tarefa</div><div class="progress-container"><div class="progress-bar" style="background:#d6b892; width:0%;"></div></div><div class="footer"><span>Status</span><span>0%</span></div></div>
+  <div class="mini-widget" onclick="concluirTarefa('valkiria', 1)" style="border-color: #d6b892;"><div class="header" style="color: #d6b892;"><span>TAREFA 2</span></div><div class="title">Aguardando tarefa</div><div class="progress-container"><div class="progress-bar" style="background:#d6b892; width:0%;"></div></div><div class="footer"><span>Status</span><span>0%</span></div></div>
+  <div class="mini-widget" onclick="concluirTarefa('valkiria', 2)" style="border-color: #d6b892;"><div class="header" style="color: #d6b892;"><span>TAREFA 3</span></div><div class="title">Aguardando tarefa</div><div class="progress-container"><div class="progress-bar" style="background:#d6b892; width:0%;"></div></div><div class="footer"><span>Status</span><span>0%</span></div></div>
 </div>
 
 <div id="widgets-pipoca" class="agent-widgets-group">
-  <div class="mini-widget" style="border-color: #fb923c;"><div class="header" style="color: #fb923c;"><span>[PIPOCA] 1/3</span></div><div class="title">Otimização de API</div><div class="progress-container"><div class="progress-bar" style="background:#fb923c; width:100%;"></div></div><div class="footer"><span>Status</span><span>Concluído</span></div></div>
-  <div class="mini-widget" style="border-color: #fb923c;"><div class="header" style="color: #fb923c;"><span>[PIPOCA] 2/3</span></div><div class="title">Testes WebSocket</div><div class="progress-container"><div class="progress-bar" style="background:#fb923c; width:80%;"></div></div><div class="footer"><span>Status</span><span>80% Concluído</span></div></div>
-  <div class="mini-widget" style="border-color: #fb923c;"><div class="header" style="color: #fb923c;"><span>[PIPOCA] 3/3</span></div><div class="title">Refatoração Canvas</div><div class="progress-container"><div class="progress-bar" style="background:#fb923c; width:60%;"></div></div><div class="footer"><span>Status</span><span>60% Concluído</span></div></div>
+  <div class="mini-widget" onclick="concluirTarefa('pipoca', 0)" style="border-color: #fb923c;"><div class="header" style="color: #fb923c;"><span>TAREFA 1</span></div><div class="title">Aguardando tarefa</div><div class="progress-container"><div class="progress-bar" style="background:#fb923c; width:0%;"></div></div><div class="footer"><span>Status</span><span>0%</span></div></div>
+  <div class="mini-widget" onclick="concluirTarefa('pipoca', 1)" style="border-color: #fb923c;"><div class="header" style="color: #fb923c;"><span>TAREFA 2</span></div><div class="title">Aguardando tarefa</div><div class="progress-container"><div class="progress-bar" style="background:#fb923c; width:0%;"></div></div><div class="footer"><span>Status</span><span>0%</span></div></div>
+  <div class="mini-widget" onclick="concluirTarefa('pipoca', 2)" style="border-color: #fb923c;"><div class="header" style="color: #fb923c;"><span>TAREFA 3</span></div><div class="title">Aguardando tarefa</div><div class="progress-container"><div class="progress-bar" style="background:#fb923c; width:0%;"></div></div><div class="footer"><span>Status</span><span>0%</span></div></div>
 </div>
 
 <div class="status-dot">
@@ -200,15 +203,43 @@
 
 <script>
 const AGENTES = {
-  cronos:   { id:'cronos',   nome:'CRONOS',   cargo:'SUPERVISOR & EXPANSÃO', cor:'#1e3a8a', glow:'rgba(30,58,138,0.45)',  txtCor:'#ffffff' },
-  titan:    { id:'titan',    nome:'TITAN',    cargo:'ASSISTENTE PESSOAL',    cor:'#38bdf8', glow:'rgba(56,189,248,0.5)',  txtCor:'#ffffff' },
-  atlas:    { id:'atlas',    nome:'ATLAS',    cargo:'SETOR CONTÁBIL',        cor:'#4ade80', glow:'rgba(74,222,128,0.5)',  txtCor:'#ffffff' },
-  oraculo:  { id:'oraculo',  nome:'ORÁCULO',  cargo:'GERENTE DE LOJA',       cor:'#ec4899', glow:'rgba(236,72,153,0.5)',  txtCor:'#ffffff' },
-  aegis:    { id:'aegis',    nome:'AEGIS',    cargo:'SETOR JURÍDICO',        cor:'#eab308', glow:'rgba(234,179,8,0.5)',   txtCor:'#ffffff' },
-  nexus:    { id:'nexus',    nome:'NEXUS',    cargo:'CONSELHO DA EMPRESA',   cor:'#dc2626', glow:'rgba(220,38,38,0.5)',   txtCor:'#ffffff' },
-  valkiria: { id:'valkiria', nome:'VALKIRIA', cargo:'RECURSOS HUMANOS',      cor:'#d6b892', glow:'rgba(214,184,146,0.6)', txtCor:'#3e2723' },
-  pipoca:   { id:'pipoca',   nome:'PIPOCA',   cargo:'SETOR DE TI',           cor:'#f97316', glow:'rgba(249,115,22,0.55)', txtCor:'#ffffff' }
+  cronos:   { id:'cronos',   nome:'CRONOS',   cargo:'SUPERVISOR & EXPANSÃO', cor:'#1e3a8a', glow:'rgba(30,58,138,0.45)',  txtCor:'#ffffff', completedCount: 0, tasks: [false, false, false], taskNames: ['Aguardando tarefa', 'Aguardando tarefa', 'Aguardando tarefa'] },
+  titan:    { id:'titan',    nome:'TITAN',    cargo:'ASSISTENTE PESSOAL',    cor:'#38bdf8', glow:'rgba(56,189,248,0.5)',  txtCor:'#ffffff', completedCount: 0, tasks: [false, false, false], taskNames: ['Aguardando tarefa', 'Aguardando tarefa', 'Aguardando tarefa'] },
+  atlas:    { id:'atlas',    nome:'ATLAS',    cargo:'SETOR CONTÁBIL',        cor:'#4ade80', glow:'rgba(74,222,128,0.5)',  txtCor:'#ffffff', completedCount: 0, tasks: [false, false, false], taskNames: ['Aguardando tarefa', 'Aguardando tarefa', 'Aguardando tarefa'] },
+  oraculo:  { id:'oraculo',  nome:'ORÁCULO',  cargo:'GERENTE DE LOJA',       cor:'#ec4899', glow:'rgba(236,72,153,0.5)',  txtCor:'#ffffff', completedCount: 0, tasks: [false, false, false], taskNames: ['Aguardando tarefa', 'Aguardando tarefa', 'Aguardando tarefa'] },
+  aegis:    { id:'aegis',    nome:'AEGIS',    cargo:'SETOR JURÍDICO',        cor:'#eab308', glow:'rgba(234,179,8,0.5)',   txtCor:'#ffffff', completedCount: 0, tasks: [false, false, false], taskNames: ['Aguardando tarefa', 'Aguardando tarefa', 'Aguardando tarefa'] },
+  nexus:    { id:'nexus',    nome:'NEXUS',    cargo:'CONSELHO DA EMPRESA',   cor:'#dc2626', glow:'rgba(220,38,38,0.5)',   txtCor:'#ffffff', completedCount: 0, tasks: [false, false, false], taskNames: ['Aguardando tarefa', 'Aguardando tarefa', 'Aguardando tarefa'] },
+  valkiria: { id:'valkiria', nome:'VALKIRIA', cargo:'RECURSOS HUMANOS',      cor:'#d6b892', glow:'rgba(214,184,146,0.6)', txtCor:'#3e2723', completedCount: 0, tasks: [false, false, false], taskNames: ['Aguardando tarefa', 'Aguardando tarefa', 'Aguardando tarefa'] },
+  pipoca:   { id:'pipoca',   nome:'PIPOCA',   cargo:'SETOR DE TI',           cor:'#f97316', glow:'rgba(249,115,22,0.55)', txtCor:'#ffffff', completedCount: 0, tasks: [false, false, false], taskNames: ['Aguardando tarefa', 'Aguardando tarefa', 'Aguardando tarefa'] }
 };
+
+// Função dinâmica para marcar tarefa como concluída
+function concluirTarefa(agenteId, taskIndex) {
+  const ag = AGENTES[agenteId];
+  if (!ag) return;
+
+  ag.tasks[taskIndex] = !ag.tasks[taskIndex];
+  ag.completedCount = ag.tasks.filter(t => t === true).length;
+  const porcentagem = Math.round((ag.completedCount / ag.tasks.length) * 100);
+
+  const groupEl = document.getElementById(`widgets-${agenteId}`);
+  if (groupEl) {
+    const widgets = groupEl.querySelectorAll('.mini-widget');
+    if (widgets[taskIndex]) {
+      const isDone = ag.tasks[taskIndex];
+      const bar = widgets[taskIndex].querySelector('.progress-bar');
+      const footerSpan = widgets[taskIndex].querySelectorAll('.footer span')[1];
+      
+      if (bar) bar.style.width = isDone ? '100%' : '0%';
+      if (footerSpan) footerSpan.textContent = `${porcentagem}%`;
+    }
+  }
+
+  const pre = document.getElementById('pipocaCode');
+  if (pre) {
+    pre.textContent = `[SISTEMA] Tarefa ${taskIndex + 1} do ${agenteId.toUpperCase()}: ${ag.tasks[taskIndex] ? 'CONCLUÍDA' : 'AGUARDANDO TAREFA'}.\nProgresso do Agente: ${porcentagem}%`;
+  }
+}
 
 let modo = 'rede';
 let agenteFoco = 'titan';
@@ -406,6 +437,29 @@ function renderTela1() {
     c.fillStyle = grad;
     c.fill();
     c.restore();
+
+    // Contador/Badge sobre o círculo - O número 0 não será renderizado
+    if (typeof n.completedCount === 'number' && n.completedCount > 0) {
+      c.save();
+      const badgeR = 13;
+      const badgeX = n.x + n.r - 2;
+      const badgeY = n.y - n.r + 2;
+
+      c.beginPath();
+      c.arc(badgeX, badgeY, badgeR, 0, Math.PI * 2);
+      c.fillStyle = '#db2777';
+      c.fill();
+      c.lineWidth = 2;
+      c.strokeStyle = '#ffffff';
+      c.stroke();
+
+      c.fillStyle = '#ffffff';
+      c.font = '800 13px Segoe UI, sans-serif';
+      c.textAlign = 'center';
+      c.textBaseline = 'middle';
+      c.fillText(n.completedCount, badgeX, badgeY);
+      c.restore();
+    }
 
     const alignLeft = n.id === 'cronos';
     const bottomText = n.id === 'titan';
@@ -714,17 +768,5 @@ function parar(manterTexto = false) {
 }
 </script>
 
-<script>
-(function() {
-    const isLocalFile = window.location.protocol === 'file:';
-    const isDevEnvironment = window.location.hostname.includes('localhost') || document.title.includes('Dev') || window.location.pathname.includes('/dev');
-    if (!isLocalFile && !isDevEnvironment) {
-        document.querySelectorAll('.agent-widgets-group').forEach(w => w.style.display = 'none');
-    } else {
-        // Inicializa escondendo todos por padrão
-        document.querySelectorAll('.agent-widgets-group').forEach(w => w.style.display = 'none');
-    }
-})();
-</script>
 </body>
 </html>
