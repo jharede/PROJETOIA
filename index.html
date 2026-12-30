@@ -14,44 +14,112 @@
 
   #pipocaBox {
     position: fixed; right: 28px; top: 50%; transform: translateY(-50%);
-    width: 440px; max-width: 90vw; max-height: 76vh;
+    width: 460px; max-width: 90vw; max-height: 76vh;
     background: rgba(15, 23, 42, 0.95); backdrop-filter: blur(14px);
     border: 1px solid rgba(249, 115, 22, 0.6); border-radius: 16px;
     padding: 16px; color: #f8fafc; z-index: 15;
-    display: none; flex-direction: column; gap: 10px;
-    box-shadow: 0 12px 35px rgba(249, 115, 22, 0.3);
+    display: none; flex-direction: column; gap: 12px;
+    box-shadow: 0 16px 40px rgba(249, 115, 22, 0.35);
   }
   #pipocaBox header {
     display: flex; justify-content: space-between; align-items: center;
-    font-size: 12px; font-weight: 800; color: #fb923c; letter-spacing: 0.8px;
+    font-size: 13px; font-weight: 800; color: #fb923c; letter-spacing: 0.8px;
   }
   #pipocaCode {
-    background: #020617; border-radius: 10px; padding: 12px;
-    font-family: Consolas, monospace; font-size: 12px; line-height: 1.5;
+    background: #020617; border-radius: 10px; padding: 14px;
+    font-family: Consolas, monospace; font-size: 12px; line-height: 1.6;
     color: #38bdf8; overflow: auto; white-space: pre-wrap; user-select: text;
-    max-height: 55vh;
+    max-height: 55vh; border: 1px solid rgba(255,255,255,0.05);
   }
 
   .hud-controls {
-    position: fixed; bottom: 18px; right: 20px; z-index: 20;
-    display: flex; align-items: center; gap: 8px;
+    position: fixed; bottom: 20px; right: 20px; z-index: 20;
+    display: flex; align-items: center; gap: 10px;
   }
   .pill-btn {
-    background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(8px);
+    background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(10px);
     border: 1px solid rgba(219, 39, 119, 0.3); color: #831843;
-    padding: 7px 14px; border-radius: 999px; font-size: 12px; font-weight: 700;
-    cursor: pointer; transition: 0.25s; box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 700;
+    cursor: pointer; transition: all 0.25s ease; box-shadow: 0 4px 14px rgba(0,0,0,0.08);
   }
-  .pill-btn:hover { background: #fff; transform: translateY(-1px); }
+  .pill-btn:hover { background: #fff; transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,0.1); }
   .pill-btn.online { background: #db2777; color: #fff; border-color: #db2777; }
 
   .status-dot {
     position: fixed; bottom: 22px; left: 22px; z-index: 20;
     font-size: 11px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase;
-    color: rgba(131, 24, 67, 0.8); display: flex; align-items: center; gap: 7px;
+    color: rgba(131, 24, 67, 0.85); display: flex; align-items: center; gap: 8px;
   }
-  .dot { width: 8px; height: 8px; border-radius: 50%; background: #94a3b8; }
-  .dot.on { background: #10b981; box-shadow: 0 0 8px #10b981; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: #94a3b8; transition: all 0.3s ease; }
+  .dot.on { background: #10b981; box-shadow: 0 0 10px #10b981; }
+
+  /* Scrollbar Custom */
+  #pipocaCode::-webkit-scrollbar { width: 6px; height: 6px; }
+  #pipocaCode::-webkit-scrollbar-track { background: #020617; }
+  #pipocaCode::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+  #pipocaCode::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+  /* Grid de Widgets Individuais por Agente */
+  .agent-widgets-group {
+    position: fixed;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 95%;
+    max-width: 1000px;
+    z-index: 999999;
+    display: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    pointer-events: none;
+  }
+  .mini-widget {
+    pointer-events: auto;
+    width: 310px;
+    background: rgba(15, 23, 42, 0.90);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+    padding: 10px;
+    color: #f8fafc;
+    font-family: 'Segoe UI', monospace;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+  }
+  .mini-widget .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10px;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+    letter-spacing: 0.5px;
+  }
+  .mini-widget .title {
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 6px;
+  }
+  .mini-widget .progress-container {
+    background: #020617;
+    height: 5px;
+    border-radius: 3px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  .mini-widget .progress-bar {
+    height: 100%;
+    width: 0%;
+    transition: width 0.3s ease;
+  }
+  .mini-widget .footer {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    margin-top: 6px;
+    color: #94a3b8;
+  }
 </style>
 </head>
 <body>
@@ -68,6 +136,55 @@
     </div>
   </header>
   <pre id="pipocaCode">// Peça ao Pipoca por voz ou clique em "+ Anexar" para enviar um arquivo...</pre>
+</div>
+
+<!-- GRUPOS DE 3 WIDGETS POR AGENTE -->
+<div id="widgets-cronos" class="agent-widgets-group">
+  <div class="mini-widget" style="border-color: #60a5fa;"><div class="header" style="color: #60a5fa;"><span>[CRONOS] 1/3</span></div><div class="title">Análise de Novos Imóveis</div><div class="progress-container"><div class="progress-bar" style="background:#60a5fa; width:80%;"></div></div><div class="footer"><span>Status</span><span>80% Concluído</span></div></div>
+  <div class="mini-widget" style="border-color: #60a5fa;"><div class="header" style="color: #60a5fa;"><span>[CRONOS] 2/3</span></div><div class="title">Mapeamento de Zoneamento</div><div class="progress-container"><div class="progress-bar" style="background:#60a5fa; width:45%;"></div></div><div class="footer"><span>Status</span><span>45% Concluído</span></div></div>
+  <div class="mini-widget" style="border-color: #60a5fa;"><div class="header" style="color: #60a5fa;"><span>[CRONOS] 3/3</span></div><div class="title">Auditoria de Novos CNPJs</div><div class="progress-container"><div class="progress-bar" style="background:#60a5fa; width:100%;"></div></div><div class="footer"><span>Status</span><span>Concluído</span></div></div>
+</div>
+
+<div id="widgets-titan" class="agent-widgets-group">
+  <div class="mini-widget" style="border-color: #38bdf8;"><div class="header" style="color: #38bdf8;"><span>[TITAN] 1/3</span></div><div class="title">Processamento de Agenda</div><div class="progress-container"><div class="progress-bar" style="background:#38bdf8; width:70%;"></div></div><div class="footer"><span>Status</span><span>70% Concluído</span></div></div>
+  <div class="mini-widget" style="border-color: #38bdf8;"><div class="header" style="color: #38bdf8;"><span>[TITAN] 2/3</span></div><div class="title">Gestão de Lembretes VIP</div><div class="progress-container"><div class="progress-bar" style="background:#38bdf8; width:30%;"></div></div><div class="footer"><span>Status</span><span>30% Concluído</span></div></div>
+  <div class="mini-widget" style="border-color: #38bdf8;"><div class="header" style="color: #38bdf8;"><span>[TITAN] 3/3</span></div><div class="title">Filtro de E-mails Urgentes</div><div class="progress-container"><div class="progress-bar" style="background:#38bdf8; width:90%;"></div></div><div class="footer"><span>Status</span><span>90% Concluído</span></div></div>
+</div>
+
+<div id="widgets-atlas" class="agent-widgets-group">
+  <div class="mini-widget" style="border-color: #4ade80;"><div class="header" style="color: #4ade80;"><span>[ATLAS] 1/3</span></div><div class="title">Conciliação Conta Azul</div><div class="progress-container"><div class="progress-bar" style="background:#4ade80; width:60%;"></div></div><div class="footer"><span>Status</span><span>60% Concluído</span></div></div>
+  <div class="mini-widget" style="border-color: #4ade80;"><div class="header" style="color: #4ade80;"><span>[ATLAS] 2/3</span></div><div class="title">Fechamento Fiscal Mensal</div><div class="progress-container"><div class="progress-bar" style="background:#4ade80; width:20%;"></div></div><div class="footer"><span>Status</span><span>20% Concluído</span></div></div>
+  <div class="mini-widget" style="border-color: #4ade80;"><div class="header" style="color: #4ade80;"><span>[ATLAS] 3/3</span></div><div class="title">Balanço Patrimonial</div><div class="progress-container"><div class="progress-bar" style="background:#4ade80; width:100%;"></div></div><div class="footer"><span>Status</span><span>Fechado</span></div></div>
+</div>
+
+<div id="widgets-oraculo" class="agent-widgets-group">
+  <div class="mini-widget" style="border-color: #ec4899;"><div class="header" style="color: #ec4899;"><span>[ORÁCULO] 1/3</span></div><div class="title">Métricas de Vendas</div><div class="progress-container"><div class="progress-bar" style="background:#ec4899; width:85%;"></div></div><div class="footer"><span>Status</span><span>85% Concluído</span></div></div>
+  <div class="mini-widget" style="border-color: #ec4899;"><div class="header" style="color: #ec4899;"><span>[ORÁCULO] 2/3</span></div><div class="title">Rotinas de Estoque</div><div class="progress-container"><div class="progress-bar" style="background:#ec4899; width:50%;"></div></div><div class="footer"><span>Status</span><span>50% Concluído</span></div></div>
+  <div class="mini-widget" style="border-color: #ec4899;"><div class="header" style="color: #ec4899;"><span>[ORÁCULO] 3/3</span></div><div class="title">Análise de Conversão</div><div class="progress-container"><div class="progress-bar" style="background:#ec4899; width:75%;"></div></div><div class="footer"><span>Status</span><span>75% Concluído</span></div></div>
+</div>
+
+<div id="widgets-aegis" class="agent-widgets-group">
+  <div class="mini-widget" style="border-color: #eab308;"><div class="header" style="color: #eab308;"><span>[AEGIS] 1/3</span></div><div class="title">Revisão de Contratos</div><div class="progress-container"><div class="progress-bar" style="background:#eab308; width:40%;"></div></div><div class="footer"><span>Status</span><span>40% Concluído</span></div></div>
+  <div class="mini-widget" style="border-color: #eab308;"><div class="header" style="color: #eab308;"><span>[AEGIS] 2/3</span></div><div class="title">Compliance Trabalhista</div><div class="progress-container"><div class="progress-bar" style="background:#eab308; width:95%;"></div></div><div class="footer"><span>Status</span><span>95% Concluído</span></div></div>
+  <div class="mini-widget" style="border-color: #eab308;"><div class="header" style="color: #eab308;"><span>[AEGIS] 3/3</span></div><div class="title">Atualização Societária</div><div class="progress-container"><div class="progress-bar" style="background:#eab308; width:10%;"></div></div><div class="footer"><span>Status</span><span>Em análise</span></div></div>
+</div>
+
+<div id="widgets-nexus" class="agent-widgets-group">
+  <div class="mini-widget" style="border-color: #f87171;"><div class="header" style="color: #f87171;"><span>[NEXUS] 1/3</span></div><div class="title">Alinhamento Estratégico</div><div class="progress-container"><div class="progress-bar" style="background:#f87171; width:70%;"></div></div><div class="footer"><span>Status</span><span>70% Concluído</span></div></div>
+  <div class="mini-widget" style="border-color: #f87171;"><div class="header" style="color: #f87171;"><span>[NEXUS] 2/3</span></div><div class="title">KPIs de Performance</div><div class="progress-container"><div class="progress-bar" style="background:#f87171; width:60%;"></div></div><div class="footer"><span>Status</span><span>60% Concluído</span></div></div>
+  <div class="mini-widget" style="border-color: #f87171;"><div class="header" style="color: #f87171;"><span>[NEXUS] 3/3</span></div><div class="title">Expansão de Mercado</div><div class="progress-container"><div class="progress-bar" style="background:#f87171; width:35%;"></div></div><div class="footer"><span>Status</span><span>35% Concluído</span></div></div>
+</div>
+
+<div id="widgets-valkiria" class="agent-widgets-group">
+  <div class="mini-widget" style="border-color: #d6b892;"><div class="header" style="color: #d6b892;"><span>[VALKIRIA] 1/3</span></div><div class="title">Gestão de Equipes</div><div class="progress-container"><div class="progress-bar" style="background:#d6b892; width:80%;"></div></div><div class="footer"><span>Status</span><span>80% Concluído</span></div></div>
+  <div class="mini-widget" style="border-color: #d6b892;"><div class="header" style="color: #d6b892;"><span>[VALKIRIA] 2/3</span></div><div class="title">Clima Organizacional</div><div class="progress-container"><div class="progress-bar" style="background:#d6b892; width:50%;"></div></div><div class="footer"><span>Status</span><span>50% Concluído</span></div></div>
+  <div class="mini-widget" style="border-color: #d6b892;"><div class="header" style="color: #d6b892;"><span>[VALKIRIA] 3/3</span></div><div class="title">Folha & Benefícios</div><div class="progress-container"><div class="progress-bar" style="background:#d6b892; width:90%;"></div></div><div class="footer"><span>Status</span><span>90% Concluído</span></div></div>
+</div>
+
+<div id="widgets-pipoca" class="agent-widgets-group">
+  <div class="mini-widget" style="border-color: #fb923c;"><div class="header" style="color: #fb923c;"><span>[PIPOCA] 1/3</span></div><div class="title">Otimização de API</div><div class="progress-container"><div class="progress-bar" style="background:#fb923c; width:100%;"></div></div><div class="footer"><span>Status</span><span>Concluído</span></div></div>
+  <div class="mini-widget" style="border-color: #fb923c;"><div class="header" style="color: #fb923c;"><span>[PIPOCA] 2/3</span></div><div class="title">Testes WebSocket</div><div class="progress-container"><div class="progress-bar" style="background:#fb923c; width:80%;"></div></div><div class="footer"><span>Status</span><span>80% Concluído</span></div></div>
+  <div class="mini-widget" style="border-color: #fb923c;"><div class="header" style="color: #fb923c;"><span>[PIPOCA] 3/3</span></div><div class="title">Refatoração Canvas</div><div class="progress-container"><div class="progress-bar" style="background:#fb923c; width:60%;"></div></div><div class="footer"><span>Status</span><span>60% Concluído</span></div></div>
 </div>
 
 <div class="status-dot">
@@ -135,7 +252,7 @@ cv.addEventListener('click', (e) => {
     const dist = Math.hypot(e.clientX - n.x, e.clientY - n.y);
     if (dist <= n.r + 12) {
       entrarFoco(n.id);
-      if (ativo && ws && ws.readyState === 1) {
+      if (ativo && ws && ws.readyState === WebSocket.OPEN) {
         ws.send(JSON.stringify({
           clientContent: {
             turns: [{ role: 'user', parts: [{ text: `[Sistema: O usuário chamou o agente ${n.nome}. Assuma imediatamente a persona de ${n.nome} e responda brevemente.]` }] }],
@@ -148,6 +265,15 @@ cv.addEventListener('click', (e) => {
   }
 });
 
+function atualizarWidgets(agenteAtivo) {
+  Object.keys(AGENTES).forEach(id => {
+    const group = document.getElementById(`widgets-${id}`);
+    if (group) {
+      group.style.display = (id === agenteAtivo) ? 'flex' : 'none';
+    }
+  });
+}
+
 function entrarFoco(chave) {
   const id = chave.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   if (!AGENTES[id]) return;
@@ -155,21 +281,22 @@ function entrarFoco(chave) {
   modo = 'foco';
   document.getElementById('btnBack').style.display = 'inline-block';
   document.getElementById('pipocaBox').style.display = (id === 'pipoca') ? 'flex' : 'none';
+  atualizarWidgets(id);
 }
 
 function voltarRede() {
   modo = 'rede';
   document.getElementById('btnBack').style.display = 'none';
   document.getElementById('pipocaBox').style.display = 'none';
+  atualizarWidgets(null);
 }
 
 function copiarCodigoPipoca() {
   const pre = document.getElementById('pipocaCode');
   const txt = pre.textContent;
   navigator.clipboard.writeText(txt).then(() => {
-    const originalText = pre.style.borderColor;
     pre.style.borderColor = '#10b981';
-    setTimeout(() => { pre.style.borderColor = ''; }, 1000);
+    setTimeout(() => { pre.style.borderColor = 'rgba(255,255,255,0.05)'; }, 1000);
   });
 }
 
@@ -182,7 +309,7 @@ function anexarArquivoPipoca(event) {
     const conteudo = e.target.result;
     document.getElementById('pipocaCode').textContent = `// Arquivo carregado: ${file.name}\n\n${conteudo}`;
 
-    if (ativo && ws && ws.readyState === 1) {
+    if (ativo && ws && ws.readyState === WebSocket.OPEN) {
       ws.send(JSON.stringify({
         clientContent: {
           turns: [{
@@ -195,7 +322,7 @@ function anexarArquivoPipoca(event) {
         }
       }));
     } else {
-      alert(`Arquivo "${file.name}" carregado! Clique em "Ativar Voz" para falar com o Pipoca.`);
+      alert(`Arquivo "${file.name}" carregado! Clique em "Ativar Voz" para processar com o Pipoca.`);
     }
   };
   reader.readAsText(file);
@@ -296,7 +423,7 @@ function renderTela1() {
 
 function renderTela2() {
   const ag = AGENTES[agenteFoco];
-  const cx = (agenteFoco === 'pipoca' && W > 900) ? W * 0.34 : W / 2;
+  const cx = ('pipoca' === agenteFoco && W > 900) ? W * 0.34 : W / 2;
   const cy = H / 2;
   const energia = falando ? 1.35 : Math.max(0.25, nivel * 5.5);
 
@@ -422,9 +549,11 @@ document.getElementById('btnVoz').onclick = async () => {
   const key = obterChave();
   if (!key) return;
   document.getElementById('statusTxt').textContent = 'Conectando ao Google...';
+  
   const h = ['generativelanguage', 'googleapis', 'com'].join('.');
   const p = '/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent';
   ws = new WebSocket('wss://' + h + p + '?key=' + encodeURIComponent(key));
+  
   ws.onopen = async () => {
     try {
       ctxAudio = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: 24000 });
@@ -436,6 +565,7 @@ document.getElementById('btnVoz').onclick = async () => {
       btn.classList.add('online');
       document.getElementById('dot').classList.add('on');
       document.getElementById('statusTxt').textContent = 'Online • Pode falar';
+      
       ws.send(JSON.stringify({
         setup: {
           model: 'models/gemini-live-1',
@@ -481,10 +611,11 @@ document.getElementById('btnVoz').onclick = async () => {
           }
         }
       }));
+
       const src = ctxAudio.createMediaStreamSource(stream);
       proc = ctxAudio.createScriptProcessor(4096, 1, 1);
       proc.onaudioprocess = (e) => {
-        if (!ativo || ws.readyState !== 1) return;
+        if (!ativo || ws.readyState !== WebSocket.OPEN) return;
         const d = e.inputBuffer.getChannelData(0), pcm = new Int16Array(d.length);
         let s = 0;
         for (let i = 0; i < d.length; i++) {
@@ -505,6 +636,7 @@ document.getElementById('btnVoz').onclick = async () => {
       parar();
     }
   };
+
   ws.onmessage = async (ev) => {
     const txt = ev.data instanceof Blob ? await ev.data.text() : ev.data;
     const res = JSON.parse(txt);
@@ -535,10 +667,12 @@ document.getElementById('btnVoz').onclick = async () => {
       }
     }
   };
-  ws.onerror = () => {
+
+  ws.onerror = (err) => {
     document.getElementById('statusTxt').textContent = 'Erro de conexão • Verifique API Key';
-    parar();
+    parar(true);
   };
+
   ws.onclose = (e) => {
     if (e.code !== 1000) {
       document.getElementById('statusTxt').textContent = 'Desconectado (Cód. ' + e.code + ')';
@@ -579,41 +713,16 @@ function parar(manterTexto = false) {
   }
 }
 </script>
- <!-- Widget Isolado para Tela de Desenvolvedor (Pipoca) -->
-<div id="dev-task-widget" style="
-    position: fixed;
-    bottom: 15px;
-    right: 15px;
-    width: 320px;
-    background: #0f0f0f;
-    border: 1px solid #444;
-    border-radius: 6px;
-    padding: 14px;
-    color: #e0e0e0;
-    font-family: 'Courier New', monospace;
-    box-shadow: 0 8px 16px rgba(0,0,0,0.5);
-    z-index: 999999;
-">
-    <div style="font-size: 10px; color: #a1a1a1; text-transform: uppercase; margin-bottom: 6px; letter-spacing: 0.5px;">[DEV_CONSOLE] Tarefa Ativa</div>
-    <div id="dev-task-title" style="font-size: 13px; font-weight: bold; color: #66d9ef; margin-bottom: 10px;">Otimização de API</div>
-    
-    <div style="background: #222; height: 6px; border-radius: 3px; overflow: hidden; border: 1px solid #333;">
-        <div id="dev-task-progress" style="background: #a6e22e; height: 100%; width: 75%;"></div>
-    </div>
-    
-    <div style="display: flex; justify-content: space-between; font-size: 11px; margin-top: 8px; color: #75715e;">
-        <span>Status</span>
-        <span id="dev-task-percent" style="color: #f8f8f2; font-weight: bold;">75% Concluído</span>
-    </div>
-</div>
 
 <script>
-// Garantia extra de execução apenas em ambiente de desenvolvimento
 (function() {
+    const isLocalFile = window.location.protocol === 'file:';
     const isDevEnvironment = window.location.hostname.includes('localhost') || document.title.includes('Dev') || window.location.pathname.includes('/dev');
-    if (!isDevEnvironment) {
-        const widget = document.getElementById('dev-task-widget');
-        if (widget) widget.style.display = 'none';
+    if (!isLocalFile && !isDevEnvironment) {
+        document.querySelectorAll('.agent-widgets-group').forEach(w => w.style.display = 'none');
+    } else {
+        // Inicializa escondendo todos por padrão
+        document.querySelectorAll('.agent-widgets-group').forEach(w => w.style.display = 'none');
     }
 })();
 </script>
