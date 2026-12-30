@@ -491,7 +491,7 @@ document.getElementById('btnVoz').onclick = async () => {
   const p = '/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent';
   
   const cacheBuster = Date.now();
-  ws = new WebSocket('wss://' + h + p + '?key=' + encodeURIComponent(key) + '&cache=' + cacheBuster);
+  const ws = new WebSocket(`wss://https://googleapis.com{apiKey}`);
   
   ws.onopen = async () => {
     try {
@@ -506,7 +506,7 @@ document.getElementById('btnVoz').onclick = async () => {
       document.getElementById('statusTxt').textContent = 'Online • Pode falar';
       ws.send(JSON.stringify({
         setup: {
-          model: 'models/gemini-2.5-flash-preview-native-audio-dialog',
+          model: 'models/gemini-2.5-flash-native-audio-preview-12-2025',
           generationConfig: {
             responseModalities: ['AUDIO'],
             speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: 'Charon' } } }
