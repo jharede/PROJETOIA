@@ -579,5 +579,43 @@ function parar(manterTexto = false) {
   }
 }
 </script>
+ <!-- Widget Isolado para Tela de Desenvolvedor (Pipoca) -->
+<div id="dev-task-widget" style="
+    position: fixed;
+    bottom: 15px;
+    right: 15px;
+    width: 320px;
+    background: #0f0f0f;
+    border: 1px solid #444;
+    border-radius: 6px;
+    padding: 14px;
+    color: #e0e0e0;
+    font-family: 'Courier New', monospace;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.5);
+    z-index: 999999;
+">
+    <div style="font-size: 10px; color: #a1a1a1; text-transform: uppercase; margin-bottom: 6px; letter-spacing: 0.5px;">[DEV_CONSOLE] Tarefa Ativa</div>
+    <div id="dev-task-title" style="font-size: 13px; font-weight: bold; color: #66d9ef; margin-bottom: 10px;">Otimização de API</div>
+    
+    <div style="background: #222; height: 6px; border-radius: 3px; overflow: hidden; border: 1px solid #333;">
+        <div id="dev-task-progress" style="background: #a6e22e; height: 100%; width: 75%;"></div>
+    </div>
+    
+    <div style="display: flex; justify-content: space-between; font-size: 11px; margin-top: 8px; color: #75715e;">
+        <span>Status</span>
+        <span id="dev-task-percent" style="color: #f8f8f2; font-weight: bold;">75% Concluído</span>
+    </div>
+</div>
+
+<script>
+// Garantia extra de execução apenas em ambiente de desenvolvimento
+(function() {
+    const isDevEnvironment = window.location.hostname.includes('localhost') || document.title.includes('Dev') || window.location.pathname.includes('/dev');
+    if (!isDevEnvironment) {
+        const widget = document.getElementById('dev-task-widget');
+        if (widget) widget.style.display = 'none';
+    }
+})();
+</script>
 </body>
 </html>
