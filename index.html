@@ -506,7 +506,7 @@ document.getElementById('btnVoz').onclick = async () => {
       document.getElementById('statusTxt').textContent = 'Online • Pode falar';
       ws.send(JSON.stringify({
         setup: {
-          model: 'models/gemini-live-1',
+          model: 'models/gemini-2.5-flash-preview-native-audio-dialog',
           generationConfig: {
             responseModalities: ['AUDIO'],
             speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: 'Charon' } } }
