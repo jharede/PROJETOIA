@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Conselho Executivo IA</title>
+<title>Conselho Executivo IA - Definitivo</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; user-select: none; }
   body {
     background: radial-gradient(circle at center, #fff1f2 0%, #fce7f3 65%, #fbcfe8 100%);
     width: 100vw; height: 100vh; overflow: hidden; position: relative;
   }
-  canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  canvas { position: absolute; inset: 0; width: 100vw; height: 100vh; display: block; z-index: 10; pointer-events: auto; }
 
   #pipocaBox {
     position: fixed; right: 28px; top: 50%; transform: translateY(-50%);
-    width: 460px; max-width: 90vw; max-height: 76vh;
-    background: rgba(15, 23, 42, 0.95); backdrop-filter: blur(14px);
+    width: 480px; max-width: 90vw; max-height: 80vh;
+    background: rgba(15, 23, 42, 0.96); backdrop-filter: blur(14px);
     border: 1px solid rgba(249, 115, 22, 0.6); border-radius: 16px;
-    padding: 16px; color: #f8fafc; z-index: 15;
+    padding: 18px; color: #f8fafc; z-index: 25;
     display: none; flex-direction: column; gap: 12px;
     box-shadow: 0 16px 40px rgba(249, 115, 22, 0.35);
   }
@@ -29,11 +29,11 @@
     background: #020617; border-radius: 10px; padding: 14px;
     font-family: Consolas, monospace; font-size: 12px; line-height: 1.6;
     color: #38bdf8; overflow: auto; white-space: pre-wrap; user-select: text;
-    max-height: 55vh; border: 1px solid rgba(255,255,255,0.05);
+    max-height: 58vh; border: 1px solid rgba(255,255,255,0.05);
   }
 
   .hud-controls {
-    position: fixed; bottom: 20px; right: 20px; z-index: 20;
+    position: fixed; bottom: 20px; right: 20px; z-index: 40;
     display: flex; align-items: center; gap: 10px;
   }
   .pill-btn {
@@ -46,148 +46,411 @@
   .pill-btn.online { background: #db2777; color: #fff; border-color: #db2777; }
 
   .status-dot {
-    position: fixed; bottom: 22px; left: 22px; z-index: 20;
+    position: fixed; bottom: 22px; left: 22px; z-index: 45;
     font-size: 11px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase;
     color: rgba(131, 24, 67, 0.85); display: flex; align-items: center; gap: 8px;
   }
   .dot { width: 9px; height: 9px; border-radius: 50%; background: #94a3b8; transition: all 0.3s ease; }
   .dot.on { background: #10b981; box-shadow: 0 0 10px #10b981; }
 
-  #pipocaCode::-webkit-scrollbar { width: 6px; height: 6px; }
-  #pipocaCode::-webkit-scrollbar-track { background: #020617; }
-  #pipocaCode::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
-  #pipocaCode::-webkit-scrollbar-thumb:hover { background: #475569; }
-
+  /* WIDGETS DE TAREFAS */
   .agent-widgets-group {
-    position: fixed;
-    bottom: 20px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 95%;
-    max-width: 550px;
-    z-index: 999999;
-    display: none;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px;
-    pointer-events: none;
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    width: 95%; max-width: 580px; z-index: 30; display: none;
+    flex-wrap: wrap; justify-content: center; gap: 10px; pointer-events: none;
   }
   .mini-widget {
-    pointer-events: auto;
-    width: 155px;
-    background: rgba(15, 23, 42, 0.90);
-    backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    border-radius: 8px;
-    padding: 8px;
-    color: #f8fafc;
-    font-family: 'Segoe UI', monospace;
-    box-shadow: 0 6px 16px rgba(0,0,0,0.3);
-    cursor: pointer;
-    transition: transform 0.2s;
+    pointer-events: auto; width: 170px; background: rgba(15, 23, 42, 0.92);
+    backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 10px; padding: 10px; color: #f8fafc; cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 6px 16px rgba(0,0,0,0.3);
   }
-  .mini-widget:hover { transform: scale(1.02); }
+  .mini-widget:hover { transform: scale(1.03); box-shadow: 0 8px 20px rgba(0,0,0,0.4); }
   .mini-widget .header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 9px;
-    font-weight: bold;
-    text-transform: uppercase;
-    margin-bottom: 3px;
-    letter-spacing: 0.5px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 10px; font-weight: bold; margin-bottom: 4px; letter-spacing: 0.6px;
   }
   .mini-widget .title {
-    font-size: 11px;
-    font-weight: bold;
-    margin-bottom: 5px;
+    font-size: 11px; font-weight: 700; margin-bottom: 6px; overflow: hidden;
+    text-overflow: ellipsis; white-space: nowrap;
   }
   .mini-widget .progress-container {
-    background: #020617;
-    height: 4px;
-    border-radius: 2px;
-    overflow: hidden;
+    background: #020617; height: 5px; border-radius: 3px; overflow: hidden;
     border: 1px solid rgba(255,255,255,0.1);
   }
   .mini-widget .progress-bar {
-    height: 100%;
-    width: 0%;
-    transition: width 0.3s ease;
+    height: 100%; width: 0%; transition: width 0.35s ease;
   }
   .mini-widget .footer {
-    display: flex;
-    justify-content: space-between;
-    font-size: 9px;
-    margin-top: 5px;
-    color: #94a3b8;
+    display: flex; justify-content: space-between; font-size: 9px; margin-top: 6px; color: #94a3b8;
   }
+
+  /* ESTILOS DOS CONSELHEIROS HISTÓRICOS */
+  .conselheiro-card {
+    position: fixed; pointer-events: auto; z-index: 999999;
+    width: 170px; max-height: 225px; background: rgba(15, 23, 42, 0.98); backdrop-filter: blur(14px);
+    border: 1.5px solid #4a5568; border-radius: 10px;
+    overflow: hidden; display: flex; flex-direction: column;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.45); visibility: hidden;
+    opacity: 0; transform: scale(0.9);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+  }
+  .conselheiro-card.visivel { visibility: visible; opacity: 1; transform: scale(1); }
+  
+  .conselheiro-card .banner {
+    width: 100%; height: 90px;
+    position: relative; overflow: hidden; flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+  }
+
+  .conselheiro-card .body-content {
+    padding: 8px; display: flex; flex-direction: column; gap: 4px; flex-grow: 1; justify-content: center; background: rgba(15, 23, 42, 0.98);
+  }
+  .conselheiro-card .header { display: flex; align-items: center; gap: 6px; }
+  .avatar { width: 22px; height: 22px; border-radius: 50%; background: #334155; display: flex; align-items: center; justify-content: center; font-size: 10px; flex-shrink: 0; }
+  .name { font-size: 11px; font-weight: 800; color: #f8fafc; line-height: 1.2; }
+  .philosophy { font-size: 7px; text-transform: uppercase; font-weight: 700; color: #94a3b8; }
+  .opinion { font-size: 8px; color: #e2e8f0; line-height: 1.25; background: rgba(0,0,0,0.45); padding: 5px; border-radius: 4px; border-left: 2px solid #64748b; }
+
+  /* Temas de borda/cor/banner por conselheiro */
+  .card-napoleon { border-color: #dc2626; }
+  .card-napoleon .banner { background: linear-gradient(135deg, #1e1b4b 0%, #7f1d1d 100%); }
+  .card-napoleon .philosophy { color: #f87171; }
+  .card-napoleon .opinion { border-left-color: #dc2626; }
+
+  .card-cleopatra { border-color: #f59e0b; }
+  .card-cleopatra .banner { background: linear-gradient(135deg, #451a03 0%, #92400e 60%, #1e293b 100%); }
+  .card-cleopatra .philosophy { color: #fbbf24; }
+  .card-cleopatra .opinion { border-left-color: #d97706; }
+
+  .card-caesar { border-color: #3b82f6; }
+  .card-caesar .banner { background: linear-gradient(135deg, #090d16 0%, #1e3a8a 100%); }
+  .card-caesar .philosophy { color: #93c5fd; }
+  .card-caesar .opinion { border-left-color: #3b82f6; }
+
+  .card-marx { border-color: #ef4444; }
+  .card-marx .banner { background: linear-gradient(135deg, #450a0a 0%, #7f1d1d 100%); }
+  .card-marx .philosophy { color: #f87171; }
+  .card-marx .opinion { border-left-color: #ef4444; }
+  
+  .card-suntzu { border-color: #059669; }
+  .card-suntzu .banner { background: linear-gradient(135deg, #022c22 0%, #065f46 100%); }
+  .card-suntzu .philosophy { color: #34d399; }
+  .card-suntzu .opinion { border-left-color: #059669; }
+  
+  .card-machiavelli { border-color: #7c3aed; }
+  .card-machiavelli .banner { background: linear-gradient(135deg, #1e1b4b 0%, #4c1d95 100%); }
+  .card-machiavelli .philosophy { color: #c4b5fd; }
+  .card-machiavelli .opinion { border-left-color: #7c3aed; }
+  
+  .card-davinci { border-color: #0284c7; }
+  .card-davinci .banner { background: linear-gradient(135deg, #0c4a6e 0%, #0369a1 100%); }
+  .card-davinci .philosophy { color: #7dd3fc; }
+  .card-davinci .opinion { border-left-color: #0284c7; }
+  
+  .card-socrates { border-color: #ca8a04; }
+  .card-socrates .banner { background: linear-gradient(135deg, #451a03 0%, #713f12 100%); }
+  .card-socrates .philosophy { color: #facc15; }
+  .card-socrates .opinion { border-left-color: #ca8a04; }
 </style>
 </head>
 <body>
 
 <canvas id="scene"></canvas>
 
+<!-- CARDS DOS CONSELHEIROS HISTÓRICOS (DIREITA) -->
+<div id="card-cleopatra" class="conselheiro-card card-cleopatra">
+  <div class="banner">
+    <svg viewBox="0 0 100 100" width="90" height="90">
+      <defs>
+        <linearGradient id="gold-bright" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#fef08a"/>
+          <stop offset="50%" stop-color="#fbbf24"/>
+          <stop offset="100%" stop-color="#b45309"/>
+        </linearGradient>
+        <linearGradient id="lapis-lazuli" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#1e3a8a"/>
+          <stop offset="100%" stop-color="#0f172a"/>
+        </linearGradient>
+      </defs>
+      <circle cx="50" cy="50" r="42" fill="#0f172a"/>
+      <path d="M15 85 Q50 65 85 85 L90 105 L10 105 Z" fill="url(#gold-bright)"/>
+      <path d="M20 90 Q50 78 80 90" stroke="#991b1b" stroke-width="3" fill="none"/>
+      <circle cx="35" cy="85" r="2.5" fill="#065f46"/>
+      <circle cx="50" cy="83" r="3" fill="#991b1b"/>
+      <circle cx="65" cy="85" r="2.5" fill="#065f46"/>
+      <path d="M34 33 C34 22, 66 22, 66 33 C72 55, 66 75, 50 78 C34 75, 28 55, 34 33 Z" fill="#fde68a"/>
+      <path d="M25 30 L10 105 L32 105 L38 45 L50 48 L62 45 L68 105 L90 105 L75 30 L50 18 Z" fill="url(#lapis-lazuli)"/>
+      <line x1="18" y1="50" x2="26" y2="95" stroke="url(#gold-bright)" stroke-width="3.5"/>
+      <line x1="82" y1="50" x2="74" y2="95" stroke="url(#gold-bright)" stroke-width="3.5"/>
+      <line x1="28" y1="40" x2="34" y2="85" stroke="url(#gold-bright)" stroke-width="2"/>
+      <line x1="72" y1="40" x2="66" y2="85" stroke="url(#gold-bright)" stroke-width="2"/>
+      <path d="M37 47 Q43 42 47 47" stroke="#000" stroke-width="1.8" fill="none"/>
+      <path d="M53 47 Q57 42 63 47" stroke="#000" stroke-width="1.8" fill="none"/>
+      <circle cx="42" cy="46" r="2.5" fill="#0f172a"/>
+      <circle cx="58" cy="46" r="2.5" fill="#0f172a"/>
+      <path d="M37 47 L20 40 M63 47 L80 40" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+      <path d="M42 52 L32 55 M58 52 L68 55" stroke="#0f172a" stroke-width="1.5"/>
+      <path d="M43 62 Q50 60 57 62 Q50 66 43 62 Z" fill="#991b1b"/>
+      <path d="M46 22 Q50 12 54 22 Z" fill="url(#gold-bright)"/>
+      <circle cx="50" cy="18" r="2" fill="#dc2626"/>
+      <path d="M30 35 Q50 40 70 35" fill="none" stroke="url(#gold-bright)" stroke-width="3"/>
+      <circle cx="50" cy="37" r="3" fill="#047857"/>
+    </svg>
+  </div>
+  <div class="body-content">
+    <div class="header">
+      <div class="avatar" style="border: 1.5px solid #f59e0b; background: #92400e;">👑</div>
+      <div>
+        <div class="name">Cleópatra</div>
+        <div class="philosophy">Poder & Diplomacia</div>
+      </div>
+    </div>
+    <div class="opinion">Una forças, seduza o mercado e domine o terreno.</div>
+  </div>
+</div>
+
+<div id="card-napoleon" class="conselheiro-card card-napoleon">
+  <div class="banner">
+    <svg viewBox="0 0 100 100" width="85" height="85">
+      <defs>
+        <linearGradient id="coat-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#1e1b4b"/>
+          <stop offset="100%" stop-color="#0f172a"/>
+        </linearGradient>
+      </defs>
+      <circle cx="50" cy="50" r="40" fill="#1e1b4b" opacity="0.3"/>
+      <path d="M20 100 L30 65 L40 68 L50 63 L60 68 L70 65 L80 100 Z" fill="url(#coat-grad)"/>
+      <line x1="45" y1="70" x2="45" y2="95" stroke="#fbbf24" stroke-width="2" stroke-dasharray="2,4"/>
+      <line x1="55" y1="70" x2="55" y2="95" stroke="#fbbf24" stroke-width="2" stroke-dasharray="2,4"/>
+      <path d="M38 75 Q45 72 L52 78 L45 85 Z" fill="#fae5d3"/>
+      <rect x="46" y="52" width="8" height="10" fill="#fae5d3"/>
+      <circle cx="50" cy="45" r="10" fill="#fae5d3"/>
+      <path d="M40 42 C38 52, 42 55, 42 55 L40 50 Z" fill="#1e293b"/>
+      <path d="M60 42 C62 52, 58 55, 58 55 L60 50 Z" fill="#1e293b"/>
+      <path d="M15 48 C30 20, 70 20, 85 48 C60 55, 40 55, 15 48 Z" fill="#0f172a" stroke="#cbd5e1" stroke-width="1.5"/>
+      <polygon points="50,25 53,32 47,32" fill="#ef4444"/>
+    </svg>
+  </div>
+  <div class="body-content">
+    <div class="header">
+      <div class="avatar" style="border: 1.5px solid #dc2626; background: #312e81;">
+        <svg viewBox="0 0 100 100" width="12" height="12"><polygon points="5.5,50" fill="#dc2626"/></svg>
+      </div>
+      <div>
+        <div class="name">Napoleão</div>
+        <div class="philosophy">Estratégia Militar</div>
+      </div>
+    </div>
+    <div class="opinion">Ataque imediatamente. A velocidade superará a burocracia.</div>
+  </div>
+</div>
+
+<div id="card-caesar" class="conselheiro-card card-caesar">
+  <div class="banner">
+    <svg viewBox="0 0 100 100" width="85" height="85">
+      <defs>
+        <radialGradient id="caesar-skin" cx="40%" cy="40%" r="60%">
+          <stop offset="0%" stop-color="#fef3c7"/>
+          <stop offset="100%" stop-color="#f59e0b" opacity="0.4"/>
+        </radialGradient>
+      </defs>
+      <circle cx="50" cy="50" r="40" fill="#0f172a"/>
+      <path d="M15 100 C30 75, 70 75, 85 100 Z" fill="#f8fafc"/>
+      <path d="M35 100 L65 75 L85 95 L85 100 Z" fill="#dc2626"/>
+      <path d="M35 50 C35 30, 55 25, 60 45 C63 55, 60 70, 50 72 C40 75, 35 65, 35 50 Z" fill="url(#caesar-skin)"/>
+      <polyline points="50,42 59,48 53,55" fill="none" stroke="#d97706" stroke-width="1.5"/>
+      <path d="M30 45 Q50 25 65 42 M35 48 Q50 30 60 45" fill="none" stroke="#15803d" stroke-width="3"/>
+      <circle cx="34" cy="42" r="2" fill="#22c55e"/>
+      <circle cx="48" cy="29" r="2.5" fill="#22c55e"/>
+      <circle cx="62" cy="38" r="2" fill="#22c55e"/>
+    </svg>
+  </div>
+  <div class="body-content">
+    <div class="header">
+      <div class="avatar" style="border: 1.5px solid #60a5fa;">⚔️</div>
+      <div>
+        <div class="name">Júlio César</div>
+        <div class="philosophy">Expansão Implacável</div>
+      </div>
+    </div>
+    <div class="opinion">Veni, vidi, vici. A sorte favorece os audazes.</div>
+  </div>
+</div>
+
+<div id="card-marx" class="conselheiro-card card-marx">
+  <div class="banner">
+    <svg viewBox="0 0 100 100" width="85" height="85">
+      <circle cx="50" cy="50" r="40" fill="#450a0a"/>
+      <path d="M30 45 Q50 20 70 45 Q75 35 50 30 Q25 35 30 45 Z" fill="#9ca3af"/>
+      <path d="M33 35 C33 25, 67 25, 67 35 L65 55 L35 55 Z" fill="#fcd34d" opacity="0.3"/>
+      <path d="M30 48 Q50 35 70 48 Q85 85 50 95 Q15 85 30 48 Z" fill="#e5e7eb"/>
+      <path d="M38 52 Q50 48 62 52 Q50 56 38 52 Z" fill="#374151"/>
+      <line x1="42" y1="42" x2="45" y2="45" stroke="#1f2937" stroke-width="2"/>
+      <line x1="58" y1="42" x2="55" y2="45" stroke="#1f2937" stroke-width="2"/>
+    </svg>
+  </div>
+  <div class="body-content">
+    <div class="header">
+      <div class="avatar" style="border: 1.5px solid #f87171;">✊</div>
+      <div>
+        <div class="name">Karl Marx</div>
+        <div class="philosophy">Dialética & Estrutura</div>
+      </div>
+    </div>
+    <div class="opinion">Compreenda as estruturas. Mude as bases do jogo.</div>
+  </div>
+</div>
+
+<!-- CARDS ADICIONAIS (ESQUERDA) -->
+<div id="card-suntzu" class="conselheiro-card card-suntzu">
+  <div class="banner">
+    <svg viewBox="0 0 100 100" width="85" height="85">
+      <circle cx="50" cy="50" r="40" fill="#022c22"/>
+      <path d="M15 100 L25 75 Q50 85 75 75 L85 100 Z" fill="#065f46"/>
+      <path d="M35 38 C35 28, 65 28, 65 38 C70 58, 65 78, 50 82 C35 78, 30 58, 35 38 Z" fill="#fde68a"/>
+      <path d="M20 42 Q50 15 80 42 L88 48 L12 48 Z" fill="#022c22" stroke="#34d399" stroke-width="1.5"/>
+      <rect x="36" y="34" width="28" height="8" fill="#34d399"/>
+      <path d="M38 50 Q43 47 47 50 M53 50 Q57 47 62 50" stroke="#111827" stroke-width="2" fill="none"/>
+      <path d="M47 75 Q50 90 53 75 Q50 92 47 75" fill="#111827"/>
+    </svg>
+  </div>
+  <div class="body-content">
+    <div class="header">
+      <div class="avatar" style="border: 1.5px solid #10b981;">🎋</div>
+      <div>
+        <div class="name">Sun Tzu</div>
+        <div class="philosophy">Estratégia & Guerra</div>
+      </div>
+    </div>
+    <div class="opinion">A vitória pertence àquele que vence antes da batalha.</div>
+  </div>
+</div>
+
+<div id="card-machiavelli" class="conselheiro-card card-machiavelli">
+  <div class="banner">
+    <svg viewBox="0 0 100 100" width="85" height="85">
+      <circle cx="50" cy="50" r="40" fill="#1e1b4b"/>
+      <path d="M10 100 L30 60 L70 60 L90 100 Z" fill="#312e81"/>
+      <path d="M35 60 L50 80 L65 60 Z" fill="#e2e8f0"/>
+      <path d="M36 35 C36 25, 64 25, 64 35 C68 55, 62 72, 50 75 C38 72, 32 55, 36 35 Z" fill="#fed7aa"/>
+      <path d="M25 38 Q50 12 75 38 L72 45 L28 45 Z" fill="#0f172a"/>
+      <polyline points="50,38 56,52 48,55" fill="none" stroke="#c2410c" stroke-width="1.5"/>
+      <line x1="40" y1="48" x2="46" y2="48" stroke="#111827" stroke-width="2"/>
+      <line x1="54" y1="48" x2="60" y2="48" stroke="#111827" stroke-width="2"/>
+    </svg>
+  </div>
+  <div class="body-content">
+    <div class="header">
+      <div class="avatar" style="border: 1.5px solid #a78bfa;">📜</div>
+      <div>
+        <div class="name">Maquiavel</div>
+        <div class="philosophy">Pragmatismo Político</div>
+      </div>
+    </div>
+    <div class="opinion">Os fins justificam os meios. Mantenha o controle.</div>
+  </div>
+</div>
+
+<div id="card-davinci" class="conselheiro-card card-davinci">
+  <div class="banner">
+    <svg viewBox="0 0 100 100" width="85" height="85">
+      <circle cx="50" cy="50" r="40" fill="#0369a1"/>
+      <path d="M25 35 C20 60, 25 80, 40 95 L20 95 L20 35 Z" fill="#f8fafc" opacity="0.8"/>
+      <path d="M75 35 C80 60, 75 80, 60 95 L80 95 L80 35 Z" fill="#f8fafc" opacity="0.8"/>
+      <path d="M38 30 C38 20, 62 20, 62 30 C66 48, 62 65, 50 68 C38 65, 34 48, 38 30 Z" fill="#fef3c7"/>
+      <path d="M40 60 Q50 95 60 60 L50 90 Z" fill="#f8fafc"/>
+      <circle cx="44" cy="42" r="2" fill="#0369a1"/>
+      <circle cx="56" cy="42" r="2" fill="#0369a1"/>
+    </svg>
+  </div>
+  <div class="body-content">
+    <div class="header">
+      <div class="avatar" style="border: 1.5px solid #38bdf8;">🎨</div>
+      <div>
+        <div class="name">Da Vinci</div>
+        <div class="philosophy">Inovação & Futuro</div>
+      </div>
+    </div>
+    <div class="opinion">Aprenda como ver. Conecte tudo a tudo.</div>
+  </div>
+</div>
+
+<div id="card-socrates" class="conselheiro-card card-socrates">
+  <div class="banner">
+    <svg viewBox="0 0 100 100" width="85" height="85">
+      <circle cx="50" cy="50" r="40" fill="#713f12"/>
+      <path d="M15 100 L25 70 Q50 65 75 70 L85 100 Z" fill="#fef08a"/>
+      <path d="M40 70 L48 100 L60 100 L52 70 Z" fill="#ca8a04"/>
+      <path d="M35 45 C35 25, 65 25, 65 45 C70 58, 65 72, 50 75 C35 72, 30 58, 35 45 Z" fill="#fde68a"/>
+      <path d="M30 50 C28 65, 40 72, 45 68 C42 63, 35 58, 32 50 Z" fill="#a1a1aa"/>
+      <path d="M70 50 C72 65, 60 72, 55 68 C58 63, 65 58, 68 50 Z" fill="#a1a1aa"/>
+      <path d="M38 60 Q50 85 62 60 Q50 75 38 60 Z" fill="#a1a1aa"/>
+    </svg>
+  </div>
+  <div class="body-content">
+    <div class="header">
+      <div class="avatar" style="border: 1.5px solid #facc15;">🏛️</div>
+      <div>
+        <div class="name">Sócrates</div>
+        <div class="philosophy">Ética & Filosofia</div>
+      </div>
+    </div>
+    <div class="opinion">Questione a base. A verdade precede a ação.</div>
+  </div>
+</div>
+
 <div id="pipocaBox">
   <header>
     <span>TERMINAL • PIPOCA (TI)</span>
     <div style="display:flex;gap:6px">
-      <input type="file" id="pipocaFile" style="display:none" accept=".html,.js,.gs,.txt,.json,.csv,.xml,.py,.css,.md" onchange="anexarArquivoPipoca(event)">
+      <input type="file" id="pipocaFile" style="display:none" accept=".html,.js,.gs,.txt,.json,.csv,.xml,.py,.css,.md,.jpg,.jpeg,.png" onchange="anexarArquivoPipoca(event)">
       <button class="pill-btn" type="button" style="padding:4px 10px;font-size:11px" onclick="document.getElementById('pipocaFile').click()">+ Anexar</button>
       <button class="pill-btn" type="button" style="padding:4px 10px;font-size:11px" onclick="copiarCodigoPipoca()">Copiar</button>
     </div>
   </header>
-  <pre id="pipocaCode">// Peça ao Pipoca por voz ou clique em "+ Anexar" para enviar um arquivo...
-
-// WIDGETS CONFIGURADOS PARA: TAREFA 1, 2 E 3</pre>
+  <pre id="pipocaCode">// Módulo Central Ativo.</pre>
 </div>
 
-<!-- WIDGETS POR AGENTE (Aguardando Tarefa) -->
 <div id="widgets-cronos" class="agent-widgets-group">
-  <div class="mini-widget" onclick="concluirTarefa('cronos', 0)" style="border-color: #60a5fa;"><div class="header" style="color: #60a5fa;"><span>TAREFA 1</span></div><div class="title">Aguardando tarefa</div><div class="progress-container"><div class="progress-bar" style="background:#60a5fa; width:0%;"></div></div><div class="footer"><span>Status</span><span>0%</span></div></div>
-  <div class="mini-widget" onclick="concluirTarefa('cronos', 1)" style="border-color: #60a5fa;"><div class="header" style="color: #60a5fa;"><span>TAREFA 2</span></div><div class="title">Aguardando tarefa</div><div class="progress-container"><div class="progress-bar" style="background:#60a5fa; width:0%;"></div></div><div class="footer"><span>Status</span><span>0%</span></div></div>
-  <div class="mini-widget" onclick="concluirTarefa('cronos', 2)" style="border-color: #60a5fa;"><div class="header" style="color: #60a5fa;"><span>TAREFA 3</span></div><div class="title">Aguardando tarefa</div><div class="progress-container"><div class="progress-bar" style="background:#60a5fa; width:0%;"></div></div><div class="footer"><span>Status</span><span>0%</span></div></div>
+  <div class="mini-widget" onclick="concluirTarefa('cronos', 0)" style="border-color: #60a5fa;"><div class="header" style="color: #60a5fa;"><span>TAREFA 1</span></div><div class="title">Análise Imobiliária</div><div class="progress-container"><div class="progress-bar" style="background:#60a5fa; width:0%;"></div></div><div class="footer"><span>Status</span><span class="pct">0%</span></div></div>
+  <div class="mini-widget" onclick="concluirTarefa('cronos', 1)" style="border-color: #60a5fa;"><div class="header" style="color: #60a5fa;"><span>TAREFA 2</span></div><div class="title">Validação CNPJ</div><div class="progress-container"><div class="progress-bar" style="background:#60a5fa; width:0%;"></div></div><div class="footer"><span>Status</span><span class="pct">0%</span></div></div>
+  <div class="mini-widget" onclick="concluirTarefa('cronos', 2)" style="border-color: #60a5fa;"><div class="header" style="color: #60a5fa;"><span>TAREFA 3</span></div><div class="title">Auditoria Geral</div><div class="progress-container"><div class="progress-bar" style="background:#60a5fa; width:0%;"></div></div><div class="footer"><span>Status</span><span class="pct">0%</span></div></div>
 </div>
 
 <div id="widgets-titan" class="agent-widgets-group">
-  <div class="mini-widget" onclick="concluirTarefa('titan', 0)" style="border-color: #38bdf8;"><div class="header" style="color: #38bdf8;"><span>TAREFA 1</span></div><div class="title">Aguardando tarefa</div><div class="progress-container"><div class="progress-bar" style="background:#38bdf8; width:0%;"></div></div><div class="footer"><span>Status</span><span>0%</span></div></div>
-  <div class="mini-widget" onclick="concluirTarefa('titan', 1)" style="border-color: #38bdf8;"><div class="header" style="color: #38bdf8;"><span>TAREFA 2</span></div><div class="title">Aguardando tarefa</div><div class="progress-container"><div class="progress-bar" style="background:#38bdf8; width:0%;"></div></div><div class="footer"><span>Status</span><span>0%</span></div></div>
-  <div class="mini-widget" onclick="concluirTarefa('titan', 2)" style="border-color: #38bdf8;"><div class="header" style="color: #38bdf8;"><span>TAREFA 3</span></div><div class="title">Aguardando tarefa</div><div class="progress-container"><div class="progress-bar" style="background:#38bdf8; width:0%;"></div></div><div class="footer"><span>Status</span><span>0%</span></div></div>
+  <div class="mini-widget" onclick="concluirTarefa('titan', 0)" style="border-color: #38bdf8;"><div class="header" style="color: #38bdf8;"><span>TAREFA 1</span></div><div class="title">Triagem de E-mails</div><div class="progress-container"><div class="progress-bar" style="background:#38bdf8; width:0%;"></div></div><div class="footer"><span>Status</span><span class="pct">0%</span></div></div>
+  <div class="mini-widget" onclick="concluirTarefa('titan', 1)" style="border-color: #38bdf8;"><div class="header" style="color: #38bdf8;"><span>TAREFA 2</span></div><div class="title">Agenda Diária</div><div class="progress-container"><div class="progress-bar" style="background:#38bdf8; width:0%;"></div></div><div class="footer"><span>Status</span><span class="pct">0%</span></div></div>
+  <div class="mini-widget" onclick="concluirTarefa('titan', 2)" style="border-color: #38bdf8;"><div class="header" style="color: #38bdf8;"><span>TAREFA 3</span></div><div class="title">Resumos Executivos</div><div class="progress-container"><div class="progress-bar" style="background:#38bdf8; width:0%;"></div></div><div class="footer"><span>Status</span><span class="pct">0%</span></div></div>
 </div>
 
 <div id="widgets-atlas" class="agent-widgets-group">
-  <div class="mini-widget" onclick="concluirTarefa('atlas', 0)" style="border-color: #4ade80;"><div class="header" style="color: #4ade80;"><span>TAREFA 1</span></div><div class="title">Aguardando tarefa</div><div class="progress-container"><div class="progress-bar" style="background:#4ade80; width:0%;"></div></div><div class="footer"><span>Status</span><span>0%</span></div></div>
-  <div class="mini-widget" onclick="concluirTarefa('atlas', 1)" style="border-color: #4ade80;"><div class="header" style="color: #4ade80;"><span>TAREFA 2</span></div><div class="title">Aguardando tarefa</div><div class="progress-container"><div class="progress-bar" style="background:#4ade80; width:0%;"></div></div><div class="footer"><span>Status</span><span>0%</span></div></div>
-  <div class="mini-widget" onclick="concluirTarefa('atlas', 2)" style="border-color: #4ade80;"><div class="header" style="color: #4ade80;"><span>TAREFA 3</span></div><div class="title">Aguardando tarefa</div><div class="progress-container"><div class="progress-bar" style="background:#4ade80; width:0%;"></div></div><div class="footer"><span>Status</span><span>0%</span></div></div>
+  <div class="mini-widget" onclick="concluirTarefa('atlas', 0)" style="border-color: #4ade80;"><div class="header" style="color: #4ade80;"><span>TAREFA 1</span></div><div class="title">Conciliação ContaAzul</div><div class="progress-container"><div class="progress-bar" style="background:#4ade80; width:0%;"></div></div><div class="footer"><span>Status</span><span class="pct">0%</span></div></div>
+  <div class="mini-widget" onclick="concluirTarefa('atlas', 1)" style="border-color: #4ade80;"><div class="header" style="color: #4ade80;"><span>TAREFA 2</span></div><div class="title">Fechamento Fiscal</div><div class="progress-container"><div class="progress-bar" style="background:#4ade80; width:0%;"></div></div><div class="footer"><span>Status</span><span class="pct">0%</span></div></div>
+  <div class="mini-widget" onclick="concluirTarefa('atlas', 2)" style="border-color: #4ade80;"><div class="header" style="color: #4ade80;"><span>TAREFA 3</span></div><div class="title">Emissão de Notas</div><div class="progress-container"><div class="progress-bar" style="background:#4ade80; width:0%;"></div></div><div class="footer"><span>Status</span><span class="pct">0%</span></div></div>
 </div>
 
 <div id="widgets-oraculo" class="agent-widgets-group">
-  <div class="mini-widget" onclick="concluirTarefa('oraculo', 0)" style="border-color: #ec4899;"><div class="header" style="color: #ec4899;"><span>TAREFA 1</span></div><div class="title">Aguardando tarefa</div><div class="progress-container"><div class="progress-bar" style="background:#ec4899; width:0%;"></div></div><div class="footer"><span>Status</span><span>0%</span></div></div>
-  <div class="mini-widget" onclick="concluirTarefa('oraculo', 1)" style="border-color: #ec4899;"><div class="header" style="color: #ec4899;"><span>TAREFA 2</span></div><div class="title">Aguardando tarefa</div><div class="progress-container"><div class="progress-bar" style="background:#ec4899; width:0%;"></div></div><div class="footer"><span>Status</span><span>0%</span></div></div>
-  <div class="mini-widget" onclick="concluirTarefa('oraculo', 2)" style="border-color: #ec4899;"><div class="header" style="color: #ec4899;"><span>TAREFA 3</span></div><div class="title">Aguardando tarefa</div><div class="progress-container"><div class="progress-bar" style="background:#ec4899; width:0%;"></div></div><div class="footer"><span>Status</span><span>0%</span></div></div>
+  <div class="mini-widget" onclick="concluirTarefa('oraculo', 0)" style="border-color: #ec4899;"><div class="header" style="color: #ec4899;"><span>TAREFA 1</span></div><div class="title">Meta de Vendas</div><div class="progress-container"><div class="progress-bar" style="background:#ec4899; width:0%;"></div></div><div class="footer"><span>Status</span><span class="pct">0%</span></div></div>
+  <div class="mini-widget" onclick="concluirTarefa('oraculo', 1)" style="border-color: #ec4899;"><div class="header" style="color: #ec4899;"><span>TAREFA 2</span></div><div class="title">Estoque Lojas</div><div class="progress-container"><div class="progress-bar" style="background:#ec4899; width:0%;"></div></div><div class="footer"><span>Status</span><span class="pct">0%</span></div></div>
+  <div class="mini-widget" onclick="concluirTarefa('oraculo', 2)" style="border-color: #ec4899;"><div class="header" style="color: #ec4899;"><span>TAREFA 3</span></div><div class="title">Relatório Diário</div><div class="progress-container"><div class="progress-bar" style="background:#ec4899; width:0%;"></div></div><div class="footer"><span>Status</span><span class="pct">0%</span></div></div>
 </div>
 
 <div id="widgets-aegis" class="agent-widgets-group">
-  <div class="mini-widget" onclick="concluirTarefa('aegis', 0)" style="border-color: #eab308;"><div class="header" style="color: #eab308;"><span>TAREFA 1</span></div><div class="title">Aguardando tarefa</div><div class="progress-container"><div class="progress-bar" style="background:#eab308; width:0%;"></div></div><div class="footer"><span>Status</span><span>0%</span></div></div>
-  <div class="mini-widget" onclick="concluirTarefa('aegis', 1)" style="border-color: #eab308;"><div class="header" style="color: #eab308;"><span>TAREFA 2</span></div><div class="title">Aguardando tarefa</div><div class="progress-container"><div class="progress-bar" style="background:#eab308; width:0%;"></div></div><div class="footer"><span>Status</span><span>0%</span></div></div>
-  <div class="mini-widget" onclick="concluirTarefa('aegis', 2)" style="border-color: #eab308;"><div class="header" style="color: #eab308;"><span>TAREFA 3</span></div><div class="title">Aguardando tarefa</div><div class="progress-container"><div class="progress-bar" style="background:#eab308; width:0%;"></div></div><div class="footer"><span>Status</span><span>0%</span></div></div>
+  <div class="mini-widget" onclick="concluirTarefa('aegis', 0)" style="border-color: #eab308;"><div class="header" style="color: #eab308;"><span>TAREFA 1</span></div><div class="title">Análise Contratos</div><div class="progress-container"><div class="progress-bar" style="background:#eab308; width:0%;"></div></div><div class="footer"><span>Status</span><span class="pct">0%</span></div></div>
+  <div class="mini-widget" onclick="concluirTarefa('aegis', 1)" style="border-color: #eab308;"><div class="header" style="color: #eab308;"><span>TAREFA 2</span></div><div class="title">Notificações</div><div class="progress-container"><div class="progress-bar" style="background:#eab308; width:0%;"></div></div><div class="footer"><span>Status</span><span class="pct">0%</span></div></div>
+  <div class="mini-widget" onclick="concluirTarefa('aegis', 2)" style="border-color: #eab308;"><div class="header" style="color: #eab308;"><span>TAREFA 3</span></div><div class="title">Compliance</div><div class="progress-container"><div class="progress-bar" style="background:#eab308; width:0%;"></div></div><div class="footer"><span>Status</span><span class="pct">0%</span></div></div>
 </div>
 
 <div id="widgets-nexus" class="agent-widgets-group">
-  <div class="mini-widget" onclick="concluirTarefa('nexus', 0)" style="border-color: #f87171;"><div class="header" style="color: #f87171;"><span>TAREFA 1</span></div><div class="title">Aguardando tarefa</div><div class="progress-container"><div class="progress-bar" style="background:#f87171; width:0%;"></div></div><div class="footer"><span>Status</span><span>0%</span></div></div>
-  <div class="mini-widget" onclick="concluirTarefa('nexus', 1)" style="border-color: #f87171;"><div class="header" style="color: #f87171;"><span>TAREFA 2</span></div><div class="title">Aguardando tarefa</div><div class="progress-container"><div class="progress-bar" style="background:#f87171; width:0%;"></div></div><div class="footer"><span>Status</span><span>0%</span></div></div>
-  <div class="mini-widget" onclick="concluirTarefa('nexus', 2)" style="border-color: #f87171;"><div class="header" style="color: #f87171;"><span>TAREFA 3</span></div><div class="title">Aguardando tarefa</div><div class="progress-container"><div class="progress-bar" style="background:#f87171; width:0%;"></div></div><div class="footer"><span>Status</span><span>0%</span></div></div>
-</div>
-
-<div id="widgets-valkiria" class="agent-widgets-group">
-  <div class="mini-widget" onclick="concluirTarefa('valkiria', 0)" style="border-color: #d6b892;"><div class="header" style="color: #d6b892;"><span>TAREFA 1</span></div><div class="title">Aguardando tarefa</div><div class="progress-container"><div class="progress-bar" style="background:#d6b892; width:0%;"></div></div><div class="footer"><span>Status</span><span>0%</span></div></div>
-  <div class="mini-widget" onclick="concluirTarefa('valkiria', 1)" style="border-color: #d6b892;"><div class="header" style="color: #d6b892;"><span>TAREFA 2</span></div><div class="title">Aguardando tarefa</div><div class="progress-container"><div class="progress-bar" style="background:#d6b892; width:0%;"></div></div><div class="footer"><span>Status</span><span>0%</span></div></div>
-  <div class="mini-widget" onclick="concluirTarefa('valkiria', 2)" style="border-color: #d6b892;"><div class="header" style="color: #d6b892;"><span>TAREFA 3</span></div><div class="title">Aguardando tarefa</div><div class="progress-container"><div class="progress-bar" style="background:#d6b892; width:0%;"></div></div><div class="footer"><span>Status</span><span>0%</span></div></div>
+  <div class="mini-widget" onclick="concluirTarefa('nexus', 0)" style="border-color: #f87171;"><div class="header" style="color: #f87171;"><span>TAREFA 1</span></div><div class="title">Elaboração de Conselho</div><div class="progress-container"><div class="progress-bar" style="background:#f87171; width:0%;"></div></div><div class="footer"><span>Status</span><span class="pct">0%</span></div></div>
+  <div class="mini-widget" onclick="concluirTarefa('nexus', 1)" style="border-color: #f87171;"><div class="header" style="color: #f87171;"><span>TAREFA 2</span></div><div class="title">Votação Estratégica</div><div class="progress-container"><div class="progress-bar" style="background:#f87171; width:0%;"></div></div><div class="footer"><span>Status</span><span class="pct">0%</span></div></div>
+  <div class="mini-widget" onclick="concluirTarefa('nexus', 2)" style="border-color: #f87171;"><div class="header" style="color: #f87171;"><span>TAREFA 3</span></div><div class="title">Métricas Macro</div><div class="progress-container"><div class="progress-bar" style="background:#f87171; width:0%;"></div></div><div class="footer"><span>Status</span><span class="pct">0%</span></div></div>
 </div>
 
 <div id="widgets-pipoca" class="agent-widgets-group">
-  <div class="mini-widget" onclick="concluirTarefa('pipoca', 0)" style="border-color: #fb923c;"><div class="header" style="color: #fb923c;"><span>TAREFA 1</span></div><div class="title">Aguardando tarefa</div><div class="progress-container"><div class="progress-bar" style="background:#fb923c; width:0%;"></div></div><div class="footer"><span>Status</span><span>0%</span></div></div>
-  <div class="mini-widget" onclick="concluirTarefa('pipoca', 1)" style="border-color: #fb923c;"><div class="header" style="color: #fb923c;"><span>TAREFA 2</span></div><div class="title">Aguardando tarefa</div><div class="progress-container"><div class="progress-bar" style="background:#fb923c; width:0%;"></div></div><div class="footer"><span>Status</span><span>0%</span></div></div>
-  <div class="mini-widget" onclick="concluirTarefa('pipoca', 2)" style="border-color: #fb923c;"><div class="header" style="color: #fb923c;"><span>TAREFA 3</span></div><div class="title">Aguardando tarefa</div><div class="progress-container"><div class="progress-bar" style="background:#fb923c; width:0%;"></div></div><div class="footer"><span>Status</span><span>0%</span></div></div>
+  <div class="mini-widget" onclick="concluirTarefa('pipoca', 0)" style="border-color: #fb923c;"><div class="header" style="color: #fb923c;"><span>TAREFA 1</span></div><div class="title">Deploy de Scripts</div><div class="progress-container"><div class="progress-bar" style="background:#fb923c; width:0%;"></div></div><div class="footer"><span>Status</span><span class="pct">0%</span></div></div>
+  <div class="mini-widget" onclick="concluirTarefa('pipoca', 1)" style="border-color: #fb923c;"><div class="header" style="color: #fb923c;"><span>TAREFA 2</span></div><div class="title">Logs de Sistema</div><div class="progress-container"><div class="progress-bar" style="background:#fb923c; width:0%;"></div></div><div class="footer"><span>Status</span><span class="pct">0%</span></div></div>
+  <div class="mini-widget" onclick="concluirTarefa('pipoca', 2)" style="border-color: #fb923c;"><div class="header" style="color: #fb923c;"><span>TAREFA 3</span></div><div class="title">Backup Microsoft</div><div class="progress-container"><div class="progress-bar" style="background:#fb923c; width:0%;"></div></div><div class="footer"><span>Status</span><span class="pct">0%</span></div></div>
 </div>
 
 <div class="status-dot">
@@ -203,17 +466,15 @@
 
 <script>
 const AGENTES = {
-  cronos:   { id:'cronos',   nome:'CRONOS',   cargo:'SUPERVISOR & EXPANSÃO', cor:'#1e3a8a', glow:'rgba(30,58,138,0.45)',  txtCor:'#ffffff', completedCount: 0, tasks: [false, false, false], taskNames: ['Aguardando tarefa', 'Aguardando tarefa', 'Aguardando tarefa'] },
-  titan:    { id:'titan',    nome:'TITAN',    cargo:'ASSISTENTE PESSOAL',    cor:'#38bdf8', glow:'rgba(56,189,248,0.5)',  txtCor:'#ffffff', completedCount: 0, tasks: [false, false, false], taskNames: ['Aguardando tarefa', 'Aguardando tarefa', 'Aguardando tarefa'] },
-  atlas:    { id:'atlas',    nome:'ATLAS',    cargo:'SETOR CONTÁBIL',        cor:'#4ade80', glow:'rgba(74,222,128,0.5)',  txtCor:'#ffffff', completedCount: 0, tasks: [false, false, false], taskNames: ['Aguardando tarefa', 'Aguardando tarefa', 'Aguardando tarefa'] },
-  oraculo:  { id:'oraculo',  nome:'ORÁCULO',  cargo:'GERENTE DE LOJA',       cor:'#ec4899', glow:'rgba(236,72,153,0.5)',  txtCor:'#ffffff', completedCount: 0, tasks: [false, false, false], taskNames: ['Aguardando tarefa', 'Aguardando tarefa', 'Aguardando tarefa'] },
-  aegis:    { id:'aegis',    nome:'AEGIS',    cargo:'SETOR JURÍDICO',        cor:'#eab308', glow:'rgba(234,179,8,0.5)',   txtCor:'#ffffff', completedCount: 0, tasks: [false, false, false], taskNames: ['Aguardando tarefa', 'Aguardando tarefa', 'Aguardando tarefa'] },
-  nexus:    { id:'nexus',    nome:'NEXUS',    cargo:'CONSELHO DA EMPRESA',   cor:'#dc2626', glow:'rgba(220,38,38,0.5)',   txtCor:'#ffffff', completedCount: 0, tasks: [false, false, false], taskNames: ['Aguardando tarefa', 'Aguardando tarefa', 'Aguardando tarefa'] },
-  valkiria: { id:'valkiria', nome:'VALKIRIA', cargo:'RECURSOS HUMANOS',      cor:'#d6b892', glow:'rgba(214,184,146,0.6)', txtCor:'#3e2723', completedCount: 0, tasks: [false, false, false], taskNames: ['Aguardando tarefa', 'Aguardando tarefa', 'Aguardando tarefa'] },
-  pipoca:   { id:'pipoca',   nome:'PIPOCA',   cargo:'SETOR DE TI',           cor:'#f97316', glow:'rgba(249,115,22,0.55)', txtCor:'#ffffff', completedCount: 0, tasks: [false, false, false], taskNames: ['Aguardando tarefa', 'Aguardando tarefa', 'Aguardando tarefa'] }
+  cronos:   { id:'cronos',   nome:'CRONOS',   cargo:'SUPERVISOR & EXPANSÃO', cor:'#1e3a8a', glow:'rgba(30,58,138,0.45)',  txtCor:'#ffffff', completedCount: 0, tasks: [false, false, false] },
+  titan:    { id:'titan',    nome:'TITAN',    cargo:'ASSISTENTE PESSOAL',    cor:'#38bdf8', glow:'rgba(56,189,248,0.5)',  txtCor:'#ffffff', completedCount: 0, tasks: [false, false, false] },
+  atlas:    { id:'atlas',    nome:'ATLAS',    cargo:'SETOR CONTÁBIL',        cor:'#4ade80', glow:'rgba(74,222,128,0.5)',  txtCor:'#ffffff', completedCount: 0, tasks: [false, false, false] },
+  oraculo:  { id:'oraculo',  nome:'ORÁCULO',  cargo:'GERENTE DE LOJA',       cor:'#ec4899', glow:'rgba(236,72,153,0.5)',  txtCor:'#ffffff', completedCount: 0, tasks: [false, false, false] },
+  aegis:    { id:'aegis',    nome:'AEGIS',    cargo:'SETOR JURÍDICO',        cor:'#eab308', glow:'rgba(234,179,8,0.5)',   txtCor:'#ffffff', completedCount: 0, tasks: [false, false, false] },
+  nexus:    { id:'nexus',    nome:'NEXUS',    cargo:'CONSELHO DA EMPRESA',   cor:'#dc2626', glow:'rgba(220,38,38,0.5)',   txtCor:'#ffffff', completedCount: 0, tasks: [false, false, false] },
+  pipoca:   { id:'pipoca',   nome:'PIPOCA',   cargo:'SETOR DE TI',           cor:'#f97316', glow:'rgba(249,115,22,0.55)', txtCor:'#ffffff', completedCount: 0, tasks: [false, false, false] }
 };
 
-// Função dinâmica para marcar tarefa como concluída
 function concluirTarefa(agenteId, taskIndex) {
   const ag = AGENTES[agenteId];
   if (!ag) return;
@@ -228,16 +489,16 @@ function concluirTarefa(agenteId, taskIndex) {
     if (widgets[taskIndex]) {
       const isDone = ag.tasks[taskIndex];
       const bar = widgets[taskIndex].querySelector('.progress-bar');
-      const footerSpan = widgets[taskIndex].querySelectorAll('.footer span')[1];
+      const footerSpan = widgets[taskIndex].querySelectorAll('.footer span.pct')[0];
       
       if (bar) bar.style.width = isDone ? '100%' : '0%';
-      if (footerSpan) footerSpan.textContent = `${porcentagem}%`;
+      if (footerSpan) footerSpan.textContent = isDone ? '100%' : '0%';
     }
   }
 
   const pre = document.getElementById('pipocaCode');
   if (pre) {
-    pre.textContent = `[SISTEMA] Tarefa ${taskIndex + 1} do ${agenteId.toUpperCase()}: ${ag.tasks[taskIndex] ? 'CONCLUÍDA' : 'AGUARDANDO TAREFA'}.\nProgresso do Agente: ${porcentagem}%`;
+    pre.textContent = `[SISTEMA] ${ag.nome} -> Tarefa ${taskIndex + 1}: ${ag.tasks[taskIndex] ? 'CONCLUÍDA' : 'EM EXECUÇÃO'}.\nProgresso: ${porcentagem}%`;
   }
 }
 
@@ -245,6 +506,7 @@ let modo = 'rede';
 let agenteFoco = 'titan';
 let ws = null, ctxAudio = null, stream = null, proc = null;
 let ativo = false, falando = false, nivel = 0, tempoSom = 0, t = 0;
+let iconesCustomizados = {};
 
 const cv = document.getElementById('scene');
 const c = cv.getContext('2d');
@@ -271,17 +533,20 @@ function getNosRede() {
     { ...AGENTES.oraculo,  x: W * 0.71, y: H * 0.30, r: 26 },
     { ...AGENTES.aegis,    x: W * 0.76, y: H * 0.45, r: 26 },
     { ...AGENTES.nexus,    x: W * 0.75, y: H * 0.61, r: 26 },
-    { ...AGENTES.valkiria, x: W * 0.68, y: H * 0.76, r: 26 },
-    { ...AGENTES.pipoca,   x: W * 0.57, y: H * 0.87, r: 26 }
+    { ...AGENTES.pipoca,   x: W * 0.57, y: H * 0.82, r: 26 }
   ];
 }
 
 cv.addEventListener('click', (e) => {
   if (modo !== 'rede') return;
+  const rect = cv.getBoundingClientRect();
+  const clickX = e.clientX - rect.left;
+  const clickY = e.clientY - rect.top;
+
   const nos = getNosRede();
   for (const n of nos) {
-    const dist = Math.hypot(e.clientX - n.x, e.clientY - n.y);
-    if (dist <= n.r + 12) {
+    const dist = Math.hypot(clickX - n.x, clickY - n.y);
+    if (dist <= n.r + 15) {
       entrarFoco(n.id);
       if (ativo && ws && ws.readyState === WebSocket.OPEN) {
         ws.send(JSON.stringify({
@@ -331,32 +596,79 @@ function copiarCodigoPipoca() {
   });
 }
 
+function aplicarSimboloDireto(idChave, simboloOuEmoji) {
+  const bannerEl = document.querySelector(`#card-${idChave} .banner`);
+  if (!bannerEl) return;
+  bannerEl.innerHTML = simboloOuEmoji;
+  
+  const avatarEl = document.querySelector(`#card-${idChave} .avatar`);
+  if (avatarEl) avatarEl.innerHTML = simboloOuEmoji;
+}
+
 function anexarArquivoPipoca(event) {
   const file = event.target.files[0];
   if (!file) return;
 
-  const reader = new FileReader();
-  reader.onload = (e) => {
-    const conteudo = e.target.result;
-    document.getElementById('pipocaCode').textContent = `// Arquivo carregado: ${file.name}\n\n${conteudo}`;
+  if (file.type.startsWith('image/')) {
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        const maxDimension = 800;
+        let width = img.width;
+        let height = img.height;
 
-    if (ativo && ws && ws.readyState === WebSocket.OPEN) {
-      ws.send(JSON.stringify({
-        clientContent: {
-          turns: [{
-            role: 'user',
-            parts: [{
-              text: `[Sistema: O usuário anexou o arquivo "${file.name}" no terminal do Pipoca. Conteúdo:\n\n${conteudo}\n\nAnalise como Pipoca (TI) e quando gerar a versão corrigida, use a função escrever_codigo.]`
-            }]
-          }],
-          turnComplete: true
+        if (width > height) {
+          if (width > maxDimension) {
+            height *= maxDimension / width;
+            width = maxDimension;
+          }
+        } else {
+          if (height > maxDimension) {
+            width *= maxDimension / height;
+            height = maxDimension;
+          }
         }
-      }));
-    } else {
-      alert(`Arquivo "${file.name}" carregado! Clique em "Ativar Voz" para processar com o Pipoca.`);
-    }
-  };
-  reader.readAsText(file);
+
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, width, height);
+
+        const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.75);
+
+        const idChave = file.name.split('.')[0].toLowerCase();
+        iconesCustomizados[idChave] = `<img src="${compressedDataUrl}" style="width:100%;height:100%;object-fit:cover;">`;
+        
+        aplicarSimboloDireto(idChave, iconesCustomizados[idChave]);
+
+        document.getElementById('pipocaCode').textContent = `// Imagem otimizada e convertida para CSS: ${file.name}`;
+
+        if (ativo && ws && ws.readyState === WebSocket.OPEN) {
+          ws.send(JSON.stringify({
+            clientContent: {
+              turns: [{
+                role: 'user',
+                parts: [{ text: `[Sistema: O usuário anexou a imagem otimizada "${file.name}" convertida para CSS no terminal do Pipoca.]` }]
+              }],
+              turnComplete: true
+            }
+          }));
+        } else {
+          alert(`Avatar "${file.name}" otimizado e aplicado via CSS com sucesso!`);
+        }
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  } else {
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      document.getElementById('pipocaCode').textContent = `// Arquivo carregado: ${file.name}\n\n${e.target.result}`;
+    };
+    reader.readAsText(file);
+  }
   event.target.value = '';
 }
 
@@ -438,7 +750,6 @@ function renderTela1() {
     c.fill();
     c.restore();
 
-    // Contador/Badge sobre o círculo - O número 0 não será renderizado
     if (typeof n.completedCount === 'number' && n.completedCount > 0) {
       c.save();
       const badgeR = 13;
@@ -463,13 +774,15 @@ function renderTela1() {
 
     const alignLeft = n.id === 'cronos';
     const bottomText = n.id === 'titan';
-    c.fillStyle = '#1e293b';
+    
+    c.fillStyle = '#0f172a'; 
     c.font = '800 14px Segoe UI, sans-serif';
     c.textAlign = bottomText ? 'center' : (alignLeft ? 'right' : 'left');
     const tx = bottomText ? n.x : (alignLeft ? n.x - n.r - 16 : n.x + n.r + 16);
     const ty = bottomText ? n.y + n.r + 22 : n.y - 2;
     c.fillText(n.nome, tx, ty);
-    c.fillStyle = '#64748b';
+    
+    c.fillStyle = '#475569'; 
     c.font = '600 11px Segoe UI, sans-serif';
     c.fillText(n.cargo, tx, ty + 15);
   }
@@ -635,7 +948,7 @@ document.getElementById('btnVoz').onclick = async () => {
                 parameters: {
                   type: 'OBJECT',
                   properties: {
-                    agente: { type: 'STRING', enum: ['titan','cronos','atlas','oraculo','aegis','nexus','valkiria','pipoca'] }
+                    agente: { type: 'STRING', enum: ['titan','cronos','atlas','oraculo','aegis','nexus','pipoca'] }
                   },
                   required: ['agente']
                 }
@@ -660,7 +973,7 @@ document.getElementById('btnVoz').onclick = async () => {
           }],
           systemInstruction: {
             parts: [{
-              text: 'Você controla um conselho executivo em português do Brasil com 8 agentes: TITAN (assistente pessoal geral; se o usuário fizer pergunta técnica específica, chame o especialista), CRONOS (supervisor geral que encontra erros nos demais agentes e analisa expansão para novas cidades, imóveis e novos CNPJs), ATLAS (setor contábil e Conta Azul), ORACULO (gerente de loja e vendas), AEGIS (jurídico), NEXUS (conselho da empresa), VALKIRIA (RH) e PIPOCA (engenheiro de software sênior e TI, especialista em programação, Google Apps Script, planilhas, APIs, HTML/JS e automações; sempre que o usuário pedir para programar ou criar um script, explique brevemente por voz e envie o código completo usando escrever_codigo). Sempre que o usuário chamar o nome de um agente, execute IMEDIATAMENTE ativar_agente e responda como aquele agente. Se pedir para voltar à tela inicial ou rede, execute voltar_rede.'
+              text: 'Você controla um conselho executivo em português do Brasil com 7 agentes: TITAN (assistente pessoal geral; se o usuário fizer pergunta técnica específica, chame o especialista), CRONOS (supervisor geral que encontra erros nos demais agentes e analisa expansão para novas cidades, imóveis e novos CNPJs), ATLAS (setor contábil e Conta Azul), ORACULO (gerente de loja e vendas), AEGIS (jurídico), NEXUS (conselho da empresa) and PIPOCA (engenheiro de software sênior e TI, especialista em programação, Google Apps Script, planilhas, APIs, HTML/JS e automações; sempre que o usuário pedir para programar ou criar um script, explique brevemente por voz e envie o código completo usando escrever_codigo). Sempre que o usuário chamar o nome de um agente, execute IMEDIATAMENTE ativar_agente e responda como aquele agente. Se pedir para voltar à tela inicial ou rede, execute voltar_rede.'
             }]
           }
         }
@@ -710,7 +1023,7 @@ document.getElementById('btnVoz').onclick = async () => {
           entrarFoco('pipoca');
           document.getElementById('pipocaCode').textContent = call.args.codigo;
           ws.send(JSON.stringify({
-            toolResponse: { functionResponses: [{ id: call.id, name: call.name, response: { result: 'Código exibido na tela do Pipoca.' } }] }
+            toolResponse: { functionResponses: [{ id: call.id, name: call.name, response: { result: 'Código exibida na tela do Pipoca.' } }] }
           }));
         }
       }
@@ -766,6 +1079,69 @@ function parar(manterTexto = false) {
     document.getElementById('statusTxt').textContent = 'Stand-by • Clique em Ativar Voz';
   }
 }
+
+window.addEventListener('DOMContentLoaded', () => {
+  Object.keys(iconesCustomizados).forEach(key => {
+    aplicarSimboloDireto(key, iconesCustomizados[key]);
+  });
+});
+
+function posicionarConselheiro(id, targetX, targetY) {
+  const el = document.getElementById(id);
+  if (!el) return;
+
+  el.style.left = `${targetX}px`;
+  el.style.top = `${targetY}px`;
+  el.classList.add('visivel');
+}
+
+setInterval(() => {
+  const nos = typeof getNosRede === 'function' ? getNosRede() : [];
+  const nexusNode = nos.find(n => n.id === 'nexus');
+
+  if (modo === 'foco' && agenteFoco === 'nexus' && nexusNode) {
+    const baseX = W - 220;
+    
+    posicionarConselheiro('card-cleopatra', baseX, 50);      
+    posicionarConselheiro('card-napoleon', baseX - 185, 130); 
+    posicionarConselheiro('card-caesar', baseX, 210);            
+    posicionarConselheiro('card-marx', baseX - 185, 290);         
+
+    const baseEsquerda = 40;
+    posicionarConselheiro('card-suntzu', baseEsquerda, 50);
+    posicionarConselheiro('card-machiavelli', baseEsquerda + 185, 130);
+    posicionarConselheiro('card-davinci', baseEsquerda, 210);
+    posicionarConselheiro('card-socrates', baseEsquerda + 185, 290);
+
+    if (cv) {
+      const ctx = cv.getContext('2d');
+      ctx.save();
+      ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+      ctx.lineWidth = 1.2;
+      ctx.setLineDash([3, 5]);
+
+      const ids = ['card-cleopatra', 'card-napoleon', 'card-caesar', 'card-marx', 
+                   'card-suntzu', 'card-machiavelli', 'card-davinci', 'card-socrates'];
+      ids.forEach(cardId => {
+        const cardE = document.getElementById(cardId);
+        if (cardE && cardE.classList.contains('visivel')) {
+          const rect = cardE.getBoundingClientRect();
+          ctx.beginPath();
+          ctx.moveTo(nexusNode.x, nexusNode.y);
+          ctx.lineTo(rect.left + rect.width / 2, rect.top + rect.height / 2);
+          ctx.stroke();
+        }
+      });
+      ctx.restore();
+    }
+  } else {
+    ['card-cleopatra', 'card-napoleon', 'card-caesar', 'card-marx',
+     'card-suntzu', 'card-machiavelli', 'card-davinci', 'card-socrates'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove('visivel');
+    });
+  }
+}, 100);
 </script>
 
 </body>
