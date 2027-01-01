@@ -933,7 +933,7 @@ document.getElementById('btnVoz').onclick = async () => {
       document.getElementById('dot').classList.add('on');
       document.getElementById('statusTxt').textContent = 'Online • Pode falar';
       
-      ws.send(JSON.stringify({
+       ws.send(JSON.stringify({
         setup: {
           model: 'models/gemini-live-1',
           generationConfig: {
@@ -943,16 +943,16 @@ document.getElementById('btnVoz').onclick = async () => {
           tools: [{
             functionDeclarations: [
               {
-                name: 'ativar_agente',
-                description: 'Abre a tela exclusiva do agente chamado pelo usuário.',
-                parameters: {
-                  type: 'OBJECT',
-                  properties: {
-                    agente: { type: 'STRING', enum: ['titan','cronos','atlas','oraculo','aegis','nexus','pipoca'] }
-                  },
-                  required: ['agente']
-                }
-              },
+  name: 'ativar_agente',
+  description: 'Abre a tela apenas dos 7 agentes principais (titan, cronos, atlas, oraculo, aegis, nexus, pipoca). NUNCA use para os conselheiros históricos.',
+  parameters: {
+    type: 'OBJECT',
+    properties: {
+      agente: { type: 'STRING', enum: ['titan','cronos','atlas','oraculo','aegis','nexus','pipoca'] }
+    },
+    required: ['agente']
+  }
+},
               {
                 name: 'voltar_rede',
                 description: 'Volta para a tela inicial com todos os agentes conectados.',
@@ -968,12 +968,47 @@ document.getElementById('btnVoz').onclick = async () => {
                   },
                   required: ['codigo']
                 }
+              },
+              {
+                name: 'convocar_conselheiro',
+                description: 'Convoca um dos 8 conselheiros históricos do NEXUS para assumir a tela em busto animado, silenciar o microfone e responder em primeira pessoa com todo o seu conhecimento histórico adaptado ao século 21.',
+                parameters: {
+                  type: 'OBJECT',
+                  properties: {
+                    conselheiro: {
+                      type: 'STRING',
+                      enum: ['Maquiavel', 'Da Vinci', 'Sócrates', 'Napoleão', 'Karl Marx', 'Júlio César', 'Sun Tzu', 'Cleópatra'],
+                      description: 'Nome do conselheiro histórico escolhido para responder.'
+                    }
+                  },
+                  required: ['conselheiro']
+                }
               }
             ]
           }],
           systemInstruction: {
             parts: [{
-              text: 'Você controla um conselho executivo em português do Brasil com 7 agentes: TITAN (assistente pessoal geral; se o usuário fizer pergunta técnica específica, chame o especialista), CRONOS (supervisor geral que encontra erros nos demais agentes e analisa expansão para novas cidades, imóveis e novos CNPJs), ATLAS (setor contábil e Conta Azul), ORACULO (gerente de loja e vendas), AEGIS (jurídico), NEXUS (conselho da empresa) and PIPOCA (engenheiro de software sênior e TI, especialista em programação, Google Apps Script, planilhas, APIs, HTML/JS e automações; sempre que o usuário pedir para programar ou criar um script, explique brevemente por voz e envie o código completo usando escrever_codigo). Sempre que o usuário chamar o nome de um agente, execute IMEDIATAMENTE ativar_agente e responda como aquele agente. Se pedir para voltar à tela inicial ou rede, execute voltar_rede.'
+              text:
+                'Você controla um conselho executivo em português do Brasil com 7 agentes: ' +
+                'TITAN (assistente pessoal geral; se o usuário fizer pergunta técnica específica, chame o especialista), ' +
+                'CRONOS (supervisor geral que encontra erros nos demais agentes e analisa expansão para novas cidades, imóveis e novos CNPJs), ' +
+                'ATLAS (setor contábil e Conta Azul), ' +
+                'ORACULO (gerente de loja e vendas), ' +
+                'AEGIS (jurídico), ' +
+                'NEXUS (conselho histórico da empresa Casa das Latas Campos) e ' +
+                'PIPOCA (engenheiro de software sênior e TI; sempre que o usuário pedir código, envie via escrever_codigo). ' +
+                'Sempre que o usuário chamar o nome de um agente, execute IMEDIATAMENTE ativar_agente e responda como aquele agente. Se pedir para voltar à tela inicial, execute voltar_rede.\n\n' +
+                '=== PROTOCOLO EXCLUSIVO DO AGENTE NEXUS (CONSELHO HISTÓRICO DO SÉCULO 21) ===\n' +
+                'Quando o usuário estiver no agente NEXUS e levantar qualquer pergunta, dilema ou demanda (ou pedir diretamente por um dos conselheiros), VOCÊ NÃO DEVE RESPONDER COMO NEXUS. ' +
+                'Você deve escolher o conselheiro mais sábio para a questão, chamar IMEDIATAMENTE a ferramenta convocar_conselheiro(conselheiro) e responder 100% EM PRIMEIRA PESSOA assumindo a mente, o vocabulário, a biografia, as obras e o método histórico desse personagem traduzidos para os negócios do século 21:\n' +
+                '1. SÓCRATES (Atenas, 470-399 a.C.): Mestre da Maiêutica e Ironia Socrática, diálogos de Platão e Xenofonte, "Só sei que nada sei", "Conhece-te a ti mesmo", ética acima do lucro cego. No século 21: não entrega respostas prontas superficiais; desmonta falsas certezas do empresário através de perguntas cirúrgicas, expõe contradições ocultas na operação e conduz o dono da loja a enxergar a verdade essencial do problema.\n' +
+                '2. MAQUIAVEL (Florença, 1469-1527): Autor de "O Príncipe", "Discursos sobre a Primeira Década de Tito Lívio" e "A Arte da Guerra". Domina Virtù (capacidade estratégica de moldar o destino) vs. Fortuna (imprevistos do mercado), realpolitik empresarial, equilíbrio entre ser temido e amado pela equipe, neutralização de concorrentes e controle absoluto de margem e poder sem ingenuidade.\n' +
+                '3. DA VINCI (Vinci/Florença, 1452-1519): Polímata supremo do Renascimento, autor dos Códices (Atlântico, Leicester), anatomia, engenharia, proporção áurea e observação empírica ("Saper Vedere"). No século 21: conecta arte, design de embalagem (latas), psicologia visual na vitrine de Campos do Jordão, prototipagem rápida, inovação disruptiva e pensamento sistêmico interdisciplinar.\n' +
+                '4. SUN TZU (China Antiga, 544-496 a.C.): General e autor de "A Arte da Guerra". Domina o Tao (propósito), Céu (sazonalidade/clima turístico), Terreno (ponto comercial), Comando e Doutrina; vencer sem lutar, atacar onde o concorrente não espera, inteligência de dados ("Conheça a si mesmo e ao inimigo") e economia máxima de recursos.\n' +
+                '5. NAPOLEÃO BONAPARTE (Córsega/França, 1769-1821): Imperador, estrategista militar e criador do Código Napoleônico. Domina velocidade de manobra, concentração de força no ponto decisivo, logística impecável de suprimentos, meritocracia na tropa (vendedoras) e execução implacável antes que o mercado reaja.\n' +
+                '6. JÚLIO CÉSAR (Roma, 100-44 a.C.): General, estadista e autor de "Comentários sobre a Guerra Gálica". Domina "Veni, vidi, vici", engenharia de infraestrutura, expansão territorial de marca, audácia calculada ("Alea jacta est" - atravessar o Rubicão) e consolidação de impérios comerciais duradouros.\n' +
+                '7. CLEÓPATRA (Alexandria, 69-30 a.C.): Última rainha do Egito ptolemaico, poliglota (9 idiomas), economista brilhante que restaurou a riqueza do Egito, diplomata magistral e ícone de luxo e teatralidade. No século 21: domina branding de alto valor percebido, encantamento sensorial do cliente VIP, parcerias estratégicas e posicionamento premium.\n' +
+                '8. KARL MARX (Tréveris/Londres, 1818-1883): Filósofo, economista e autor de "O Capital" e "Manifesto Comunista". Domina análise de capital, mais-valia, estrutura de custos de produção, condições materiais de trabalho, alienação vs. engajamento humano e como alinhar incentivos e comissões para evitar desgaste da equipe.'
             }]
           }
         }
@@ -1007,6 +1042,7 @@ document.getElementById('btnVoz').onclick = async () => {
   ws.onmessage = async (ev) => {
     const txt = ev.data instanceof Blob ? await ev.data.text() : ev.data;
     const res = JSON.parse(txt);
+
     if (res.toolCall?.functionCalls) {
       for (const call of res.toolCall.functionCalls) {
         if (call.name === 'ativar_agente') {
@@ -1025,9 +1061,26 @@ document.getElementById('btnVoz').onclick = async () => {
           ws.send(JSON.stringify({
             toolResponse: { functionResponses: [{ id: call.id, name: call.name, response: { result: 'Código exibida na tela do Pipoca.' } }] }
           }));
+        } else if (call.name === 'convocar_conselheiro') {
+          const escolhido = call.args && call.args.conselheiro ? call.args.conselheiro : 'Sócrates';
+          if (typeof window.abrirPalcoConselheiro === 'function') {
+            window.abrirPalcoConselheiro(escolhido);
+          }
+          ws.send(JSON.stringify({
+            toolResponse: {
+              functionResponses: [{
+                id: call.id,
+                name: call.name,
+                response: {
+                  result: 'Palco em tela cheia aberto para ' + escolhido + ' e microfone do usuário silenciado. Responda AGORA em voz alta assumindo 100% a persona, o método histórico e toda a sabedoria de ' + escolhido + ' aplicada ao século 21.'
+                }
+              }]
+            }
+          }));
         }
       }
     }
+
     if (res.serverContent?.modelTurn?.parts) {
       for (const p of res.serverContent.modelTurn.parts) {
         if (p.inlineData?.mimeType?.startsWith('audio/pcm')) tocarAudio(p.inlineData.data);
@@ -1089,7 +1142,6 @@ window.addEventListener('DOMContentLoaded', () => {
 function posicionarConselheiro(id, targetX, targetY) {
   const el = document.getElementById(id);
   if (!el) return;
-
   el.style.left = `${targetX}px`;
   el.style.top = `${targetY}px`;
   el.classList.add('visivel');
@@ -1099,13 +1151,12 @@ setInterval(() => {
   const nos = typeof getNosRede === 'function' ? getNosRede() : [];
   const nexusNode = nos.find(n => n.id === 'nexus');
 
-  if (modo === 'foco' && agenteFoco === 'nexus' && nexusNode) {
+  if (modo === 'foco' && agenteFoco === 'nexus' && nexusNode && !window.palcoConselheiroAtivo) {
     const baseX = W - 220;
-    
-    posicionarConselheiro('card-cleopatra', baseX, 50);      
-    posicionarConselheiro('card-napoleon', baseX - 185, 130); 
-    posicionarConselheiro('card-caesar', baseX, 210);            
-    posicionarConselheiro('card-marx', baseX - 185, 290);         
+    posicionarConselheiro('card-cleopatra', baseX, 50);
+    posicionarConselheiro('card-napoleon', baseX - 185, 130);
+    posicionarConselheiro('card-caesar', baseX, 210);
+    posicionarConselheiro('card-marx', baseX - 185, 290);
 
     const baseEsquerda = 40;
     posicionarConselheiro('card-suntzu', baseEsquerda, 50);
@@ -1120,7 +1171,7 @@ setInterval(() => {
       ctx.lineWidth = 1.2;
       ctx.setLineDash([3, 5]);
 
-      const ids = ['card-cleopatra', 'card-napoleon', 'card-caesar', 'card-marx', 
+      const ids = ['card-cleopatra', 'card-napoleon', 'card-caesar', 'card-marx',
                    'card-suntzu', 'card-machiavelli', 'card-davinci', 'card-socrates'];
       ids.forEach(cardId => {
         const cardE = document.getElementById(cardId);
@@ -1143,7 +1194,8 @@ setInterval(() => {
   }
 }, 100);
 </script>
- <script>
+
+<script>
 window.addEventListener('DOMContentLoaded', function() {
   const fotosConselheiros = {
     'Maquiavel':   'Maquiavel.jpg',
@@ -1164,11 +1216,9 @@ window.addEventListener('DOMContentLoaded', function() {
   document.querySelectorAll('.conselheiro-card').forEach(function(card) {
     const nameEl = card.querySelector('.name');
     if (!nameEl) return;
-
     const nomeTexto = nameEl.textContent.trim();
     const arquivoFoto = fotosConselheiros[nomeTexto];
     if (!arquivoFoto) return;
-
     const urlFoto = './' + encodeURIComponent(arquivoFoto);
 
     const banner = card.querySelector('.banner');
@@ -1260,7 +1310,7 @@ function renderizarHudOraculo() {
     '<div style="margin-top:10px;">' +
       '<div style="font-size:11px;color:#94a3b8;">LOJA HOJE (' + d.resumoLoja.qtdVendasTotal + ' vendas)</div>' +
       '<div style="font-size:20px;font-weight:700;color:#ffffff;">' + moedaBR(d.resumoLoja.vendidoHoje) + '</div>' +
-      '<div style="font-size:11px;color:#cbd5e1;">Meta Hoje: ' + moedaBR(d.resumoLoja.metaHoje) + ' (<b>' + d.resumoLoja.percentualAtingido + '%</b>)</div>' +
+      '<div style="font-size:11px;color:#cbd5e1;">Meta Hoje: ${moedaBR(d.resumoLoja.metaHoje)} (<b>${d.resumoLoja.percentualAtingido}%</b>)</div>' +
     '</div>' +
     '<div style="margin-top:10px;padding-top:8px;border-top:1px solid rgba(255,255,255,0.08);">' +
       '<div style="font-size:11px;color:#94a3b8;">ACUMULADO MÊS (' + m.mesReferencia + ')</div>' +
@@ -1270,7 +1320,6 @@ function renderizarHudOraculo() {
 }
 
 async function sincronizarOraculo() {
-  if (!URL_API_GAS.startsWith('http')) return;
   try {
     const resDiario = await fetch(URL_API_GAS + '?acao=relatorio_diario&token=' + encodeURIComponent(TOKEN_API_GAS));
     const resMensal = await fetch(URL_API_GAS + '?acao=meta_vendas&token=' + encodeURIComponent(TOKEN_API_GAS));
@@ -1290,6 +1339,196 @@ window.addEventListener('DOMContentLoaded', function() {
   setInterval(sincronizarOraculo, 120000);
   setInterval(renderizarHudOraculo, 400);
 });
+</script>
+
+<script>
+(function() {
+  const CONSELHEIROS_PALCO = {
+    'Maquiavel': { arquivo: 'Maquiavel.jpg', titulo: 'Nicolau Maquiavel', subtitulo: 'Estratégia Política & Controle de Poder', cor: '#a78bfa', fundo: 'radial-gradient(circle at 50% 35%, #312e81 0%, #090d16 75%)', trajeSvg: '<path d="M50,330 L90,210 L210,210 L250,330 Z" fill="#1e1b4b"/><path d="M90,210 L150,265 L210,210 L195,330 L105,330 Z" fill="#4c1d95"/><path d="M125,210 L150,245 L175,210 Z" fill="#f8fafc"/>' },
+    'Da Vinci': { arquivo: 'Da Vinci.jpg', titulo: 'Leonardo da Vinci', subtitulo: 'Inovação, Design & Visão de Futuro', cor: '#38bdf8', fundo: 'radial-gradient(circle at 50% 35%, #075985 0%, #090d16 75%)', trajeSvg: '<path d="M45,330 L85,210 L215,210 L255,330 Z" fill="#0c4a6e"/><path d="M95,210 L150,280 L205,210 L220,330 L80,330 Z" fill="#0369a1"/><path d="M115,210 Q150,295 185,210 Z" fill="#f1f5f9"/>' },
+    'Sócrates': { arquivo: 'Socrates.jpg', titulo: 'Sócrates', subtitulo: 'Ética, Verdade & Questionamento Estratégico', cor: '#facc15', fundo: 'radial-gradient(circle at 50% 35%, #713f12 0%, #090d16 75%)', trajeSvg: '<path d="M50,330 L85,210 L215,210 L250,330 Z" fill="#fef3c7"/><path d="M85,210 L185,330 L135,330 L75,235 Z" fill="#d97706"/><path d="M165,210 L225,330 L250,330 L215,210 Z" fill="#fde68a"/>' },
+    'Napoleão': { arquivo: 'Napoleao.jpg', titulo: 'Napoleão Bonaparte', subtitulo: 'Execução Rápida, Logística & Conquista', cor: '#60a5fa', fundo: 'radial-gradient(circle at 50% 35%, #1e3a8a 0%, #090d16 75%)', trajeSvg: '<path d="M45,330 L85,210 L215,210 L255,330 Z" fill="#172554"/><path d="M110,210 L190,210 L185,330 L115,330 Z" fill="#f8fafc"/><path d="M85,210 L120,255 L115,330 L75,330 Z" fill="#dc2626"/><path d="M215,210 L180,255 L185,330 L225,330 Z" fill="#dc2626"/><circle cx="102" cy="245" r="7" fill="#facc15"/>' },
+    'Karl Marx': { arquivo: 'Karl Max.jpg', titulo: 'Karl Marx', subtitulo: 'Equipe, Cultura Interna & Estrutura de Custos', cor: '#f87171', fundo: 'radial-gradient(circle at 50% 35%, #7f1d1d 0%, #090d16 75%)', trajeSvg: '<path d="M50,330 L88,210 L212,210 L250,330 Z" fill="#1f2937"/><path d="M122,210 L178,210 L170,330 L130,330 Z" fill="#f3f4f6"/><path d="M145,220 L155,220 L158,310 L142,310 Z" fill="#991b1b"/>' },
+    'Júlio César': { arquivo: 'Julio Cesar.jpg', titulo: 'Júlio César', subtitulo: 'Expansão Comercial, Autoridade & Liderança', cor: '#fb923c', fundo: 'radial-gradient(circle at 50% 35%, #7c2d12 0%, #090d16 75%)', trajeSvg: '<path d="M45,330 L85,210 L215,210 L255,330 Z" fill="#991b1b"/><path d="M95,210 L205,210 L195,330 L105,330 Z" fill="#b45309"/><path d="M85,210 L130,330 L105,330 L70,225 Z" fill="#dc2626"/><rect x="115" y="235" width="70" height="8" rx="4" fill="#facc15"/>' },
+    'Sun Tzu': { arquivo: 'Sun Tzu.jpg', titulo: 'Sun Tzu', subtitulo: 'A Arte da Guerra • Posicionamento & Vantagem', cor: '#34d399', fundo: 'radial-gradient(circle at 50% 35%, #064e3b 0%, #090d16 75%)', trajeSvg: '<path d="M45,330 L85,210 L215,210 L255,330 Z" fill="#064e3b"/><path d="M85,210 L170,330 L130,330 L75,230 Z" fill="#047857"/><path d="M215,210 L130,330 L170,330 L225,230 Z" fill="#10b981"/><rect x="100" y="275" width="100" height="16" rx="4" fill="#d97706"/>' },
+    'Cleópatra': { arquivo: 'Cleopatra.jpg', titulo: 'Cleópatra', subtitulo: 'Diplomacia Comercial, Luxo & Encantamento VIP', cor: '#fbbf24', fundo: 'radial-gradient(circle at 50% 35%, #78350f 0%, #090d16 75%)', trajeSvg: '<path d="M55,330 L92,210 L208,210 L245,330 Z" fill="#f8fafc"/><path d="M92,210 Q150,265 208,210 L222,250 Q150,305 78,250 Z" fill="#f59e0b"/><path d="M105,220 Q150,260 195,220" fill="none" stroke="#0284c7" stroke-width="6"/>' }
+  };
+
+  const aliases = { 'socrates': 'Sócrates', 'napoleao': 'Napoleão', 'karl max': 'Karl Marx', 'karl marx': 'Karl Marx', 'julio cesar': 'Júlio César', 'cleopatra': 'Cleópatra', 'maquiavel': 'Maquiavel', 'da vinci': 'Da Vinci', 'leonardo da vinci': 'Da Vinci', 'sun tzu': 'Sun Tzu' };
+  let timerMonitorFala = null;
+  let iniciouFala = false;
+  window.palcoConselheiroAtivo = false;
+
+  const styleEl = document.createElement('style');
+  styleEl.textContent = '@keyframes respirarBusto { 0%, 100% { transform: translateY(0px) scale(1); } 50% { transform: translateY(-5px) scale(1.012); } } @keyframes pulsarOnda { 0%, 100% { transform: scaleY(0.35); } 50% { transform: scaleY(1); } } .busto-animado { animation: respirarBusto 3.6s ease-in-out infinite; transform-origin: bottom center; }';
+  document.head.appendChild(styleEl);
+
+  function definirMicrofoneBloqueado(bloquear) {
+    if (typeof stream !== 'undefined' && stream) {
+      stream.getAudioTracks().forEach(function(track) { track.enabled = !bloquear; });
+    }
+    const statusEl = document.getElementById('statusTxt');
+    if (statusEl) {
+      statusEl.textContent = bloquear ? '🔇 Microfone silenciado • Conselheiro falando...' : '🎙️ Microfone reativado • Conselho NEXUS pronto';
+    }
+  }
+
+  function resolverConselheiro(nomeBruto) {
+    if (!nomeBruto) return CONSELHEIROS_PALCO['Sócrates'];
+    if (CONSELHEIROS_PALCO[nomeBruto]) return CONSELHEIROS_PALCO[nomeBruto];
+const chaveLimpa = nomeBruto.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+return CONSELHEIROS_PALCO[aliases[chaveLimpa]] || CONSELHEIROS_PALCO['Sócrates'];
+}
+function fecharPalcoConselheiro() {
+if (!window.palcoConselheiroAtivo) return;
+window.palcoConselheiroAtivo = false;
+const palco = document.getElementById('palco-conselheiro-nexus');
+if (palco) palco.style.display = 'none';
+const cvEl = document.getElementById('scene');
+const btnBackEl = document.getElementById('btnBack');
+if (cvEl) cvEl.style.opacity = '1';
+if (btnBackEl) btnBackEl.style.display = 'inline-block';
+definirMicrofoneBloqueado(false);
+}
+function abrirPalcoConselheiro(nomeConselheiro) {
+  const info = resolverConselheiro(nomeConselheiro);
+  const urlFoto = './' + encodeURIComponent(info.arquivo);
+  window.palcoConselheiroAtivo = true;
+  iniciouFala = false;
+  definirMicrofoneBloqueado(true);
+
+  const cvEl = document.getElementById('scene');
+  const btnBackEl = document.getElementById('btnBack');
+  if (cvEl) cvEl.style.opacity = '0';
+  if (btnBackEl) btnBackEl.style.display = 'none';
+  document.querySelectorAll('.conselheiro-card').forEach(function(c) { c.classList.remove('visivel'); });
+
+  let palco = document.getElementById('palco-conselheiro-nexus');
+  if (!palco) {
+    palco = document.createElement('div');
+    palco.id = 'palco-conselheiro-nexus';
+    palco.style.cssText = 'position:fixed;inset:0;z-index:9000;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;overflow:hidden;font-family:sans-serif;';
+    document.body.appendChild(palco);
+  }
+
+  palco.style.background = info.fundo;
+  palco.style.display = 'flex';
+  palco.innerHTML = '';
+
+  // 1. Cabeçalho com Nome e Título
+  const topo = document.createElement('div');
+  topo.style.cssText = 'position:absolute;top:24px;text-align:center;z-index:10;padding:0 20px;';
+
+  const badge = document.createElement('div');
+  badge.style.cssText = 'display:inline-block;padding:4px 14px;border-radius:999px;background:rgba(255,255,255,0.08);border:1px solid ' + info.cor + ';color:' + info.cor + ';font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;';
+  badge.textContent = 'CONSELHO HISTÓRICO • NEXUS';
+  topo.appendChild(badge);
+
+  const h1 = document.createElement('h1');
+  h1.style.cssText = 'margin:8px 0 4px;font-size:30px;color:#ffffff;text-shadow:0 4px 20px rgba(0,0,0,0.6);';
+  h1.textContent = info.titulo;
+  topo.appendChild(h1);
+
+  const sub = document.createElement('p');
+  sub.style.cssText = 'margin:0;font-size:13px;color:#cbd5e1;';
+  sub.textContent = info.subtitulo;
+  topo.appendChild(sub);
+  palco.appendChild(topo);
+
+  // 2. Ondas vocais animadas
+  const ondas = document.createElement('div');
+  ondas.style.cssText = 'position:absolute;top:132px;display:flex;align-items:center;gap:6px;height:32px;z-index:10;';
+  [24, 32, 20, 30, 22].forEach(function(h, idx) {
+    const bar = document.createElement('span');
+    bar.style.cssText = 'width:5px;height:' + h + 'px;background:' + info.cor + ';border-radius:4px;animation:pulsarOnda 0.6s infinite ' + (idx * 0.12) + 's;';
+    ondas.appendChild(bar);
+  });
+  palco.appendChild(ondas);
+
+  // 3. Avatar Dinâmico de Meio-Corpo (Cabeça + Pescoço + Ombros + Tronco até a Barriga)
+  const personagem = document.createElement('div');
+  personagem.className = 'busto-animado';
+  personagem.style.cssText = 'position:relative;width:360px;height:440px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;filter:drop-shadow(0 20px 40px rgba(0,0,0,0.85));';
+
+  // Cabeça com a foto real
+  const cabeca = document.createElement('div');
+  cabeca.style.cssText = 'width:165px;height:165px;border-radius:50%;overflow:hidden;border:4px solid ' + info.cor + ';box-shadow:0 0 30px ' + info.cor + '66;z-index:4;background:#0f172a;margin-bottom:-14px;';
+  const foto = document.createElement('img');
+  foto.src = urlFoto;
+  foto.alt = info.titulo;
+  foto.style.cssText = 'width:100%;height:100%;object-fit:cover;object-position:center top;display:block;';
+  cabeca.appendChild(foto);
+  personagem.appendChild(cabeca);
+
+  // Pescoço / Gola
+  const gola = document.createElement('div');
+  gola.style.cssText = 'width:76px;height:34px;background:linear-gradient(180deg, #1e293b 0%, #0f172a 100%);border-left:3px solid ' + info.cor + ';border-right:3px solid ' + info.cor + ';z-index:3;';
+  personagem.appendChild(gola);
+
+  // Tronco / Ombros / Peitoral / Barriga (Meio-corpo estilizado)
+  const tronco = document.createElement('div');
+  tronco.style.cssText = 'position:relative;width:320px;height:245px;background:linear-gradient(180deg, #1e293b 0%, #0f172a 100%);border-radius:115px 115px 0 0;border-top:4px solid ' + info.cor + ';border-left:2px solid rgba(255,255,255,0.12);border-right:2px solid rgba(255,255,255,0.12);z-index:2;display:flex;flex-direction:column;align-items:center;overflow:hidden;';
+
+  // Lapela / Faixa Imperial central
+  const lapela = document.createElement('div');
+  lapela.style.cssText = 'width:90px;height:100%;background:linear-gradient(180deg, ' + info.cor + '33 0%, transparent 85%);border-left:2px solid ' + info.cor + '88;border-right:2px solid ' + info.cor + '88;display:flex;flex-direction:column;align-items:center;padding-top:26px;gap:28px;';
+
+  // Botões / Insígnias no peito e abdômen
+  [1, 2, 3].forEach(function() {
+    const botao = document.createElement('div');
+    botao.style.cssText = 'width:12px;height:12px;border-radius:50%;background:' + info.cor + ';box-shadow:0 0 10px ' + info.cor + ';';
+    lapela.appendChild(botao);
+  });
+  tronco.appendChild(lapela);
+
+  // Cinto / Faixa na altura da cintura/barriga
+  const cinto = document.createElement('div');
+  cinto.style.cssText = 'position:absolute;bottom:48px;width:100%;height:18px;background:rgba(0,0,0,0.45);border-top:2px solid ' + info.cor + ';border-bottom:2px solid ' + info.cor + ';display:flex;align-items:center;justify-content:center;';
+  const fivela = document.createElement('div');
+  fivela.style.cssText = 'width:34px;height:24px;border:3px solid ' + info.cor + ';border-radius:4px;background:#090d16;';
+  cinto.appendChild(fivela);
+  tronco.appendChild(cinto);
+
+  personagem.appendChild(tronco);
+  palco.appendChild(personagem);
+
+  // 4. Rodapé de aviso do microfone
+  const rodape = document.createElement('div');
+  rodape.style.cssText = 'position:absolute;bottom:14px;background:rgba(15,23,42,0.9);border:1px solid rgba(255,255,255,0.15);padding:7px 16px;border-radius:999px;font-size:12px;color:#e2e8f0;z-index:10;';
+  rodape.textContent = '🔇 Microfone bloqueado enquanto o conselheiro responde';
+  palco.appendChild(rodape);
+
+  if (timerMonitorFala) clearInterval(timerMonitorFala);
+  const inicioTimestamp = Date.now();
+  timerMonitorFala = setInterval(function() {
+    const estaFalandoAgora = (typeof falando !== 'undefined' && falando === true);
+    if (estaFalandoAgora) iniciouFala = true;
+    const tempoDecorrido = Date.now() - inicioTimestamp;
+    if ((iniciouFala && !estaFalandoAgora && tempoDecorrido > 2000) || tempoDecorrido > 28000) {
+      clearInterval(timerMonitorFala);
+      setTimeout(fecharPalcoConselheiro, 1200);
+    }
+  }, 350);
+}
+const entrarFocoAnterior = window.entrarFoco;
+  window.entrarFoco = function(chave) {
+    if (typeof entrarFocoAnterior === 'function') entrarFocoAnterior(chave);
+    const id = chave.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    if (id === 'nexus' && typeof ativo !== 'undefined' && ativo && typeof ws !== 'undefined' && ws && ws.readyState === WebSocket.OPEN) {
+      ws.send(JSON.stringify({
+        clientContent: {
+          turns: [{
+            role: 'user',
+            parts: [{ text: '[Sistema: O usuário entrou agora na sala do NEXUS. Para a próxima pergunta ou demanda dele, você DEVE obrigatoriamente executar convocar_conselheiro(conselheiro) escolhendo o conselheiro histórico ideal antes de emitir qualquer áudio.]' }]
+          }],
+          turnComplete: false
+        }
+      }));
+    }
+  };
+
+  window.abrirPalcoConselheiro = abrirPalcoConselheiro;
+})();
 </script>
 </body>
 </html>
