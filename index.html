@@ -1340,45 +1340,32 @@ window.addEventListener('DOMContentLoaded', function() {
   setInterval(renderizarHudOraculo, 400);
 });
 </script>
+
+<script src="https://cloudflare.com"></script>
 <script>
 (function() {
-  const CONSELHEIROS_PALCO = {
-    'Maquiavel':   { arquivo: 'Maquiavel.jpg',   titulo: 'Nicolau Maquiavel',  subtitulo: 'Estratégia Política & Controle de Poder',         cor: '#a78bfa' },
-    'Da Vinci':    { arquivo: 'Da Vinci.jpg',    titulo: 'Leonardo da Vinci',  subtitulo: 'Inovação, Design & Visão de Futuro',              cor: '#38bdf8' },
-    'Sócrates':    { arquivo: 'Socrates.jpg',    titulo: 'Sócrates',           subtitulo: 'Ética, Verdade & Questionamento Estratégico',     cor: '#facc15' },
-    'Napoleão':    { arquivo: 'Napoleao.jpg',    titulo: 'Napoleão Bonaparte', subtitulo: 'Execução Rápida, Logística & Conquista',          cor: '#60a5fa' },
-    'Karl Marx':   { arquivo: 'Karl Max.jpg',    titulo: 'Karl Marx',          subtitulo: 'Equipe, Cultura Interna & Estrutura de Custos',   cor: '#f87171' },
-    'Júlio César': { arquivo: 'Julio Cesar.jpg', titulo: 'Júlio César',        subtitulo: 'Expansão Comercial, Autoridade & Liderança',      cor: '#fb923c' },
-    'Sun Tzu':     { arquivo: 'Sun Tzu.jpg',     titulo: 'Sun Tzu',            subtitulo: 'A Arte da Guerra • Posicionamento & Vantagem',    cor: '#34d399' },
-    'Cleópatra':   { arquivo: 'Cleopatra.jpg',   titulo: 'Cleópatra',          subtitulo: 'Diplomacia Comercial, Luxo & Encantamento VIP',   cor: '#fbbf24' }
+  const PERFIS_3D = {
+    'Maquiavel':   { arquivo: 'Maquiavel.jpg',   titulo: 'Nicolau Maquiavel',  subtitulo: 'Estratégia Política & Controle de Poder',       cor: 0xa78bfa, corHex: '#a78bfa', pele: 0xf1c29b, roupa1: 0x1e1b4b, roupa2: 0x5b21b6, tipo: 'maquiavel' },
+    'Da Vinci':    { arquivo: 'Da Vinci.jpg',    titulo: 'Leonardo da Vinci',  subtitulo: 'Inovação, Design & Visão de Futuro',            cor: 0x38bdf8, corHex: '#38bdf8', pele: 0xf3cbb0, roupa1: 0x0c4a6e, roupa2: 0x0284c7, tipo: 'davinci' },
+    'Sócrates':    { arquivo: 'Socrates.jpg',    titulo: 'Sócrates',           subtitulo: 'Ética, Verdade & Questionamento Estratégico',   cor: 0xfacc15, corHex: '#facc15', pele: 0xeab68d, roupa1: 0xf8fafc, roupa2: 0xd97706, tipo: 'socrates' },
+    'Napoleão':    { arquivo: 'Napoleao.jpg',    titulo: 'Napoleão Bonaparte', subtitulo: 'Execução Rápida, Logística & Conquista',        cor: 0x60a5fa, corHex: '#60a5fa', pele: 0xf2c6a0, roupa1: 0x172554, roupa2: 0xdc2626, tipo: 'napoleao' },
+    'Karl Marx':   { arquivo: 'Karl Max.jpg',    titulo: 'Karl Marx',          subtitulo: 'Equipe, Cultura Interna & Estrutura de Custos', cor: 0xf87171, corHex: '#f87171', pele: 0xefc09e, roupa1: 0x1f2937, roupa2: 0x991b1b, tipo: 'marx' },
+    'Júlio César': { arquivo: 'Julio Cesar.jpg', titulo: 'Júlio César',        subtitulo: 'Expansão Comercial, Autoridade & Liderança',    cor: 0xfb923c, corHex: '#fb923c', pele: 0xeab58b, roupa1: 0x991b1b, roupa2: 0xf59e0b, tipo: 'cesar' },
+    'Sun Tzu':     { arquivo: 'Sun Tzu.jpg',     titulo: 'Sun Tzu',            subtitulo: 'A Arte da Guerra • Posicionamento & Vantagem',  cor: 0x34d399, corHex: '#34d399', pele: 0xecc198, roupa1: 0x064e3b, roupa2: 0x10b981, tipo: 'suntzu' },
+    'Cleópatra':   { arquivo: 'Cleopatra.jpg',   titulo: 'Cleópatra',          subtitulo: 'Diplomacia Comercial, Luxo & Encantamento VIP', cor: 0xfbbf24, corHex: '#fbbf24', pele: 0xdfa67b, roupa1: 0xf8fafc, roupa2: 0x0284c7, tipo: 'cleopatra' }
   };
 
   const aliases = {
-    'socrates': 'Sócrates',
-    'napoleao': 'Napoleão',
-    'karl max': 'Karl Marx',
-    'karl marx': 'Karl Marx',
-    'julio cesar': 'Júlio César',
-    'cleopatra': 'Cleópatra',
-    'maquiavel': 'Maquiavel',
-    'da vinci': 'Da Vinci',
-    'leonardo da vinci': 'Da Vinci',
-    'sun tzu': 'Sun Tzu'
+    'socrates': 'Sócrates', 'napoleao': 'Napoleão', 'karl max': 'Karl Marx', 'karl marx': 'Karl Marx',
+    'julio cesar': 'Júlio César', 'cleopatra': 'Cleópatra', 'maquiavel': 'Maquiavel',
+    'da vinci': 'Da Vinci', 'leonardo da vinci': 'Da Vinci', 'sun tzu': 'Sun Tzu'
   };
 
+  let anim3DId = null;
+  let renderer3D = null;
   let timerMonitorFala = null;
   let iniciouFala = false;
   window.palcoConselheiroAtivo = false;
-
-  // Animação cinematográfica 2.5D (respiração natural + inclinação orgânica ao explicar)
-  const styleEl = document.createElement('style');
-  styleEl.textContent =
-    '@keyframes retratoRespirar { 0%, 100% { transform: scale(1.02) translateY(0px); } 50% { transform: scale(1.045) translateY(-6px); } }' +
-    '@keyframes retratoExplicar { 0%, 100% { transform: scale(1.04) rotate(0deg) translateY(-2px); } 25% { transform: scale(1.06) rotate(-1.1deg) translateY(-7px); } 60% { transform: scale(1.055) rotate(1.1deg) translateY(-5px); } }' +
-    '@keyframes pulsarOnda { 0%, 100% { transform: scaleY(0.35); } 50% { transform: scaleY(1); } }' +
-    '.retrato-vivo { animation: retratoRespirar 4s ease-in-out infinite; transform-origin: center bottom; transition: filter 0.3s ease; }' +
-    '.retrato-vivo.falando-ativo { animation: retratoExplicar 2.2s ease-in-out infinite; }';
-  document.head.appendChild(styleEl);
 
   function definirMicrofoneBloqueado(bloquear) {
     if (typeof stream !== 'undefined' && stream) {
@@ -1390,17 +1377,183 @@ window.addEventListener('DOMContentLoaded', function() {
     }
   }
 
-  function resolverConselheiro(nomeBruto) {
-    if (!nomeBruto) return CONSELHEIROS_PALCO['Sócrates'];
-    if (CONSELHEIROS_PALCO[nomeBruto]) return CONSELHEIROS_PALCO[nomeBruto];
-    const chaveLimpa = nomeBruto.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
-    const oficial = aliases[chaveLimpa];
-    return oficial ? CONSELHEIROS_PALCO[oficial] : CONSELHEIROS_PALCO['Sócrates'];
+  function resolverPerfil3D(nomeBruto) {
+    if (!nomeBruto) return PERFIS_3D['Sócrates'];
+    if (PERFIS_3D[nomeBruto]) return PERFIS_3D[nomeBruto];
+    const limpa = nomeBruto.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+    const oficial = aliases[limpa];
+    return oficial ? PERFIS_3D[oficial] : PERFIS_3D['Sócrates'];
+  }
+
+  function construirPersonagem3D(scene, p) {
+    const root = new THREE.Group();
+
+    const matPele   = new THREE.MeshStandardMaterial({ color: p.pele, roughness: 0.42, metalness: 0.05 });
+    const matRoupa1 = new THREE.MeshStandardMaterial({ color: p.roupa1, roughness: 0.55, metalness: 0.1 });
+    const matRoupa2 = new THREE.MeshStandardMaterial({ color: p.roupa2, roughness: 0.45, metalness: 0.15 });
+    const matOuro   = new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.25, metalness: 0.85 });
+    const matBranco = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.4 });
+    const matEscuro = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.5 });
+
+    // 1. TRONCO 3D (Peitoral até a cintura/barriga estilo Magalu)
+    const troncoGroup = new THREE.Group();
+    const torsoMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 0.82, 2.1, 32), matRoupa1);
+    torsoMesh.position.y = -0.35;
+    torsoMesh.scale.set(1.18, 1, 0.72);
+    troncoGroup.add(torsoMesh);
+
+    const ombroEsqMesh = new THREE.Mesh(new THREE.SphereGeometry(0.42, 24, 24), matRoupa1);
+    ombroEsqMesh.position.set(-1.05, 0.52, 0);
+    troncoGroup.add(ombroEsqMesh);
+
+    const ombroDirMesh = new THREE.Mesh(new THREE.SphereGeometry(0.42, 24, 24), matRoupa1);
+    ombroDirMesh.position.set(1.05, 0.52, 0);
+    troncoGroup.add(ombroDirMesh);
+
+    if (p.tipo === 'napoleao') {
+      const colete = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.48, 1.85, 24), matBranco);
+      colete.position.set(0, -0.32, 0.34);
+      colete.scale.set(1, 1, 0.5);
+      troncoGroup.add(colete);
+
+      const dragonaE = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.12, 0.35), matOuro);
+      dragonaE.position.set(-1.08, 0.88, 0);
+      dragonaE.rotation.z = 0.22;
+      troncoGroup.add(dragonaE);
+
+      const dragonaD = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.12, 0.35), matOuro);
+      dragonaD.position.set(1.08, 0.88, 0);
+      dragonaD.rotation.z = -0.22;
+      troncoGroup.add(dragonaD);
+    } else if (p.tipo === 'cesar' || p.tipo === 'socrates') {
+      const faixa = new THREE.Mesh(new THREE.TorusGeometry(0.92, 0.16, 16, 32), matRoupa2);
+      faixa.position.set(0, 0.05, 0.12);
+      faixa.rotation.set(0.4, 0.3, -0.55);
+      troncoGroup.add(faixa);
+    } else if (p.tipo === 'cleopatra') {
+      const colar = new THREE.Mesh(new THREE.TorusGeometry(0.68, 0.12, 16, 32), matOuro);
+      colar.position.set(0, 0.56, 0.25);
+      colar.rotation.x = 1.15;
+      troncoGroup.add(colar);
+    }
+
+    const cinto = new THREE.Mesh(new THREE.CylinderGeometry(0.86, 0.85, 0.22, 32), matEscuro);
+    cinto.position.set(0, -1.15, 0);
+    cinto.scale.set(1.18, 1, 0.74);
+    troncoGroup.add(cinto);
+
+    const fivela = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.28, 0.12), matOuro);
+    fivela.position.set(0, -1.15, 0.62);
+    troncoGroup.add(fivela);
+
+    root.add(troncoGroup);
+ // 2. BRAÇOS 3D ARTICULADOS
+    function criarBraco3D(lado) {
+      const pivOmbro = new THREE.Group();
+      pivOmbro.position.set(lado * 1.12, 0.52, 0.05);
+
+      const bracoSup = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.21, 0.95, 20), matRoupa1);
+      bracoSup.position.y = -0.45;
+      pivOmbro.add(bracoSup);
+
+      const pivCotovelo = new THREE.Group();
+      pivCotovelo.position.set(0, -0.92, 0);
+
+      const cotoveloEsfera = new THREE.Mesh(new THREE.SphereGeometry(0.21, 16, 16), matRoupa1);
+      pivCotovelo.add(cotoveloEsfera);
+
+      const antebraco = new THREE.Mesh(new THREE.CylinderGeometry(0.20, 0.16, 0.88, 20), matRoupa1);
+      antebraco.position.y = -0.42;
+      pivCotovelo.add(antebraco);
+
+      const punho = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.12, 20), matOuro);
+      punho.position.y = -0.84;
+      pivCotovelo.add(punho);
+
+      const mao = new THREE.Mesh(new THREE.SphereGeometry(0.22, 20, 20), matPele);
+      mao.position.y = -1.02;
+      mao.scale.set(0.95, 1.18, 0.72);
+      pivCotovelo.add(mao);
+
+      pivOmbro.add(pivCotovelo);
+      return { ombro: pivOmbro, cotovelo: pivCotovelo };
+    }
+
+    const bracoEsq3D = criarBraco3D(-1);
+    const bracoDir3D = criarBraco3D(1);
+    root.add(bracoEsq3D.ombro);
+    root.add(bracoDir3D.ombro);
+
+    // 3. CABEÇA 3D COM A FOTO REAL DO GITHUB PROJETADA NO ROSTO
+    const headGroup = new THREE.Group();
+    headGroup.position.set(0, 1.58, 0.08);
+
+    const pescoco = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.38, 0.65, 24), matPele);
+    pescoco.position.y = -0.68;
+    headGroup.add(pescoco);
+
+    // Carrega a imagem real do GitHub (./Napoleao.jpg, ./Socrates.jpg, etc.)
+    const texLoader = new THREE.TextureLoader();
+    const urlFoto = './' + encodeURIComponent(p.arquivo);
+    const texturaFoto = texLoader.load(urlFoto);
+    texturaFoto.colorSpace = THREE.SRGBColorSpace;
+
+    // Cabeça 3D volumétrica (parte traseira na cor da pele + frente com o retrato real mapeado em relevo 3D)
+    const cabecaBase = new THREE.Mesh(new THREE.SphereGeometry(0.78, 36, 36), matPele);
+    cabecaBase.scale.set(0.96, 1.08, 0.88);
+    headGroup.add(cabecaBase);
+
+    const matRostoFoto = new THREE.MeshStandardMaterial({
+      map: texturaFoto,
+      roughness: 0.38,
+      metalness: 0.05
+    });
+
+    // Calota frontal 3D curvada com a foto real
+    const rosto3DMesh = new THREE.Mesh(
+      new THREE.SphereGeometry(0.79, 40, 40, Math.PI * 0.14, Math.PI * 0.72, Math.PI * 0.12, Math.PI * 0.76),
+      matRostoFoto
+    );
+    rosto3DMesh.rotation.y = -Math.PI * 0.5;
+    rosto3DMesh.scale.set(0.96, 1.08, 0.90);
+    headGroup.add(rosto3DMesh);
+
+    // Aro 3D metálico luminoso contornando o busto
+    const aroBusto = new THREE.Mesh(
+      new THREE.TorusGeometry(0.81, 0.032, 16, 48),
+      new THREE.MeshStandardMaterial({ color: p.cor, emissive: p.cor, emissiveIntensity: 0.45, roughness: 0.25, metalness: 0.8 })
+    );
+    aroBusto.scale.set(0.96, 1.08, 1);
+    aroBusto.position.z = 0.06;
+    headGroup.add(aroBusto);
+
+    // Indicador sutil de voz na base do queixo
+    const bocaMesh = new THREE.Mesh(
+      new THREE.SphereGeometry(0.08, 16, 16),
+      new THREE.MeshStandardMaterial({ color: p.cor, emissive: p.cor, emissiveIntensity: 0.8 })
+    );
+    bocaMesh.position.set(0, -0.78, 0.35);
+    bocaMesh.scale.set(1.8, 0.25, 0.5);
+    headGroup.add(bocaMesh);
+
+    root.add(headGroup);
+    scene.add(root);
+
+    return {
+      root: root,
+      tronco: troncoGroup,
+      head: headGroup,
+      boca: bocaMesh,
+      bracoE: bracoEsq3D,
+      bracoD: bracoDir3D
+    };
   }
 
   function fecharPalcoConselheiro() {
     if (!window.palcoConselheiroAtivo) return;
     window.palcoConselheiroAtivo = false;
+    if (anim3DId) { cancelAnimationFrame(anim3DId); anim3DId = null; }
+    if (renderer3D) { try { renderer3D.dispose(); } catch (e) {} renderer3D = null; }
     const palco = document.getElementById('palco-conselheiro-nexus');
     if (palco) palco.style.display = 'none';
     const cvEl = document.getElementById('scene');
@@ -1411,8 +1564,7 @@ window.addEventListener('DOMContentLoaded', function() {
   }
 
   function abrirPalcoConselheiro(nomeConselheiro) {
-    const info = resolverConselheiro(nomeConselheiro);
-    const urlFoto = './' + encodeURIComponent(info.arquivo);
+    const p = resolverPerfil3D(nomeConselheiro);
     window.palcoConselheiroAtivo = true;
     iniciouFala = false;
     definirMicrofoneBloqueado(true);
@@ -1427,80 +1579,105 @@ window.addEventListener('DOMContentLoaded', function() {
     if (!palco) {
       palco = document.createElement('div');
       palco.id = 'palco-conselheiro-nexus';
-      palco.style.cssText = 'position:fixed;inset:0;z-index:9000;background:radial-gradient(circle at 50% 42%, #1e293b 0%, #060911 85%);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;overflow:hidden;font-family:sans-serif;';
+      palco.style.cssText = 'position:fixed;inset:0;z-index:9000;background:radial-gradient(circle at 50% 42%, #1e293b 0%, #030712 85%);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;overflow:hidden;font-family:sans-serif;';
       document.body.appendChild(palco);
     }
 
     palco.style.display = 'flex';
     palco.innerHTML = '';
 
-    // 1. Cabeçalho limpo no topo
     const topo = document.createElement('div');
-    topo.style.cssText = 'position:absolute;top:24px;text-align:center;z-index:10;padding:0 20px;';
-
+    topo.style.cssText = 'position:absolute;top:22px;text-align:center;z-index:10;padding:0 20px;';
     const badge = document.createElement('div');
-    badge.style.cssText = 'display:inline-block;padding:4px 14px;border-radius:999px;background:rgba(15,23,42,0.75);border:1px solid ' + info.cor + ';color:' + info.cor + ';font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;';
-    badge.textContent = 'CONSELHO HISTÓRICO • NEXUS';
+    badge.style.cssText = 'display:inline-block;padding:4px 14px;border-radius:999px;background:rgba(15,23,42,0.8);border:1px solid ' + p.corHex + ';color:' + p.corHex + ';font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;';
+    badge.textContent = 'CONSELHO HISTÓRICO 3D • NEXUS';
     topo.appendChild(badge);
 
     const h1 = document.createElement('h1');
-    h1.style.cssText = 'margin:8px 0 4px;font-size:30px;color:#ffffff;text-shadow:0 4px 20px rgba(0,0,0,0.8);';
-    h1.textContent = info.titulo;
+    h1.style.cssText = 'margin:8px 0 4px;font-size:30px;color:#ffffff;';
+    h1.textContent = p.titulo;
     topo.appendChild(h1);
 
     const sub = document.createElement('p');
     sub.style.cssText = 'margin:0;font-size:13px;color:#cbd5e1;';
-    sub.textContent = info.subtitulo;
+    sub.textContent = p.subtitulo;
     topo.appendChild(sub);
     palco.appendChild(topo);
 
-    // 2. Retrato Fotorrealista de Estúdio (igual ao estilo das fotos 2 e 3)
-    const molduraRetrato = document.createElement('div');
-    molduraRetrato.style.cssText = 'position:relative;width:460px;max-width:94vw;height:74vh;max-height:620px;border-radius:24px 24px 0 0;overflow:hidden;box-shadow:0 0 60px ' + info.cor + '33;border-top:2px solid ' + info.cor + '88;border-left:1px solid rgba(255,255,255,0.12);border-right:1px solid rgba(255,255,255,0.12);display:flex;align-items:flex-end;justify-content:center;background:#0f172a;';
+    const container3D = document.createElement('div');
+    container3D.style.cssText = 'width:100vw;height:82vh;display:flex;align-items:flex-end;justify-content:center;z-index:5;';
+    palco.appendChild(container3D);
 
-    const imgRetrato = document.createElement('img');
-    imgRetrato.id = 'img-retrato-vivo';
-    imgRetrato.className = 'retrato-vivo falando-ativo';
-    imgRetrato.src = urlFoto;
-    imgRetrato.alt = info.titulo;
-    imgRetrato.style.cssText = 'width:100%;height:100%;object-fit:cover;object-position:center top;display:block;';
-    molduraRetrato.appendChild(imgRetrato);
-
-    // Degradê suave na base para integrar com o rodapé
-    const degradeBase = document.createElement('div');
-    degradeBase.style.cssText = 'position:absolute;inset:0;background:linear-gradient(180deg, transparent 62%, rgba(6,9,17,0.92) 100%);pointer-events:none;';
-    molduraRetrato.appendChild(degradeBase);
-
-    // Ondas vocais discretas na base do retrato
-    const ondas = document.createElement('div');
-    ondas.style.cssText = 'position:absolute;bottom:56px;display:flex;align-items:center;gap:6px;height:26px;z-index:10;';
-    const alturas = new Array(18, 26, 14, 24, 16);
-    alturas.forEach(function(h, idx) {
-      const bar = document.createElement('span');
-      bar.style.cssText = 'width:4px;height:' + h + 'px;background:' + info.cor + ';border-radius:4px;animation:pulsarOnda 0.55s infinite ' + (idx * 0.12) + 's;';
-      ondas.appendChild(bar);
-    });
-    molduraRetrato.appendChild(ondas);
-
-    palco.appendChild(molduraRetrato);
-
-    // 3. Rodapé discreto
     const rodape = document.createElement('div');
     rodape.style.cssText = 'position:absolute;bottom:14px;background:rgba(15,23,42,0.92);border:1px solid rgba(255,255,255,0.15);padding:6px 16px;border-radius:999px;font-size:12px;color:#e2e8f0;z-index:10;';
     rodape.textContent = '🔇 Microfone bloqueado enquanto o conselheiro responde';
     palco.appendChild(rodape);
 
+    const largura = Math.min(window.innerWidth, 720);
+    const altura = Math.floor(window.innerHeight * 0.82);
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(36, largura / altura, 0.1, 100);
+    camera.position.set(0, 0.55, 6.2);
+    camera.lookAt(0, 0.35, 0);
+
+    renderer3D = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer3D.setSize(largura, altura);
+    renderer3D.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    container3D.appendChild(renderer3D.domElement);
+
+    const ambLight = new THREE.AmbientLight(0xffffff, 0.85);
+    scene.add(ambLight);
+
+    const keyLight = new THREE.DirectionalLight(0xfff7ed, 0.95);
+    keyLight.position.set(3, 5, 4);
+    scene.add(keyLight);
+
+    const rimLight = new THREE.PointLight(p.cor, 1.8, 12);
+    rimLight.position.set(-2.5, 2.5, -1.5);
+    scene.add(rimLight);
+
+    const rig = construirPersonagem3D(scene, p);
+    const t0 = performance.now();
+
+    function animar3D(now) {
+      if (!window.palcoConselheiroAtivo || !renderer3D) return;
+      const t = (now - t0) / 1000;
+      const estaFalando = (typeof falando !== 'undefined' && falando === true);
+
+      rig.root.position.y = Math.sin(t * 2.2) * 0.04;
+      rig.tronco.rotation.y = estaFalando ? Math.sin(t * 1.8) * 0.08 : Math.sin(t * 0.8) * 0.03;
+
+      rig.head.rotation.y = estaFalando ? Math.sin(t * 2.6) * 0.14 : Math.sin(t * 0.9) * 0.05;
+      rig.head.rotation.x = estaFalando ? Math.sin(t * 4.2) * 0.06 : 0;
+      rig.boca.scale.x = estaFalando ? (1.2 + Math.abs(Math.sin(t * 14)) * 1.8) : 0.6;
+
+      if (estaFalando) {
+        rig.bracoE.ombro.rotation.z = -0.25 + Math.sin(t * 3.4) * 0.18;
+        rig.bracoE.ombro.rotation.x = -0.35 + Math.cos(t * 2.9) * 0.25;
+        rig.bracoE.cotovelo.rotation.x = -0.95 + Math.sin(t * 4.1) * 0.35;
+
+        rig.bracoD.ombro.rotation.z = 0.25 - Math.cos(t * 3.1) * 0.18;
+        rig.bracoD.ombro.rotation.x = -0.45 + Math.sin(t * 3.6) * 0.28;
+        rig.bracoD.cotovelo.rotation.x = -1.05 + Math.cos(t * 3.8) * 0.35;
+      } else {
+        rig.bracoE.ombro.rotation.set(0, 0, -0.18);
+        rig.bracoE.cotovelo.rotation.set(-0.25, 0, 0);
+        rig.bracoD.ombro.rotation.set(0, 0, 0.18);
+        rig.bracoD.cotovelo.rotation.set(-0.25, 0, 0);
+      }
+
+      renderer3D.render(scene, camera);
+      anim3DId = requestAnimationFrame(animar3D);
+    }
+    if (anim3DId) cancelAnimationFrame(anim3DId);
+    anim3DId = requestAnimationFrame(animar3D);
+
     if (timerMonitorFala) clearInterval(timerMonitorFala);
     const inicioTimestamp = Date.now();
     timerMonitorFala = setInterval(function() {
       const estaFalandoAgora = (typeof falando !== 'undefined' && falando === true);
-      if (estaFalandoAgora) {
-        iniciouFala = true;
-        imgRetrato.classList.add('falando-ativo');
-      } else if (iniciouFala) {
-        imgRetrato.classList.remove('falando-ativo');
-      }
-
+      if (estaFalandoAgora) iniciouFala = true;
       const tempoDecorrido = Date.now() - inicioTimestamp;
       if ((iniciouFala && !estaFalandoAgora && tempoDecorrido > 2000) || tempoDecorrido > 28000) {
         clearInterval(timerMonitorFala);
@@ -1508,23 +1685,22 @@ window.addEventListener('DOMContentLoaded', function() {
       }
     }, 300);
   }
-
-  const entrarFocoAnterior = window.entrarFoco;
-  window.entrarFoco = function(chave) {
-    if (typeof entrarFocoAnterior === 'function') entrarFocoAnterior(chave);
-    const id = chave.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-    if (id === 'nexus' && typeof ativo !== 'undefined' && ativo && typeof ws !== 'undefined' && ws && ws.readyState === WebSocket.OPEN) {
-      ws.send(JSON.stringify({
-        clientContent: {
-          turns: new Array({
-            role: 'user',
-            parts: new Array({ text: '[Sistema: O usuário entrou agora na sala do NEXUS. Para a próxima pergunta ou demanda dele, você DEVE obrigatoriamente executar convocar_conselheiro(conselheiro) escolhendo o conselheiro histórico ideal antes de emitir qualquer áudio.]' })
-          }),
-          turnComplete: false
-        }
-      }));
-    }
-  };
+const entrarFocoAnterior = window.entrarFoco;
+window.entrarFoco = function(chave) {
+if (typeof entrarFocoAnterior === 'function') entrarFocoAnterior(chave);
+const id = chave.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+if (id === 'nexus' && typeof ativo !== 'undefined' && ativo && typeof ws !== 'undefined' && ws && ws.readyState === WebSocket.OPEN) {
+ws.send(JSON.stringify({
+clientContent: {
+turns: new Array({
+role: 'user',
+parts: new Array({ text: '[Sistema: O usuário entrou agora na sala do NEXUS. Para a próxima pergunta ou demanda dele, você DEVE obrigatoriamente executar convocar_conselheiro(conselheiro) escolhendo o conselheiro histórico ideal antes de emitir qualquer áudio.]' })
+}),
+turnComplete: false
+}
+}));
+}
+};
 window.abrirPalcoConselheiro = abrirPalcoConselheiro;
 })();
 </script>
