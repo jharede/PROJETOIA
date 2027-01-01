@@ -1197,5 +1197,99 @@ window.addEventListener('DOMContentLoaded', function() {
   });
 });
 </script>
+ <script>
+const URL_API_GAS = 'https://script.google.com/macros/s/AKfycbzKJ5PanMVZiypJC81D0E0zd4ViLgWGAvGSDYGOOjryeEp-Etb5FreNlAcq3KdaqZC5ew/exec';
+const TOKEN_API_GAS = 'Loja.campos*1';
+let cacheOraculo = { diario: null, mensal: null };
+
+function moedaBR(val) {
+  return (Number(val) || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+}
+
+function renderizarHudOraculo() {
+  let hud = document.getElementById('hud-oraculo-live');
+  if (!hud) {
+    hud = document.createElement('div');
+    hud.id = 'hud-oraculo-live';
+    hud.style.cssText = 'position:fixed;top:24px;right:24px;width:330px;background:rgba(15,23,42,0.88);backdrop-filter:blur(10px);border:1px solid rgba(236,72,153,0.55);border-radius:16px;padding:18px;color:#f8fafc;z-index:500;font-family:sans-serif;box-shadow:0 12px 35px rgba(236,72,153,0.22);display:none;';
+    document.body.appendChild(hud);
+  }
+
+  const estaNoOraculo = (typeof modo !== 'undefined' && modo !== 'rede' && typeof agenteFoco !== 'undefined' && agenteFoco === 'oraculo');
+  if (!estaNoOraculo) {
+    hud.style.display = 'none';
+    return;
+  }
+
+  hud.style.display = 'block';
+
+  if (!cacheOraculo.diario || !cacheOraculo.mensal) {
+    hud.innerHTML =
+      '<div style="display:flex;align-items:center;gap:8px;color:#f472b6;font-weight:700;font-size:13px;">' +
+      '<span>●</span> ORÁCULO • SINCRONIZANDO LINX...</div>' +
+      '<div style="color:#94a3b8;font-size:12px;margin-top:6px;">Buscando vendas e metas automaticamente...</div>';
+    return;
+  }
+
+  const d = cacheOraculo.diario;
+  const m = cacheOraculo.mensal;
+
+  let vendedorasHtml = d.vendedoras.map(function(v) {
+    const mVend = m.vendedoras.find(function(x) { return x.codigo === v.codigo; }) || {};
+    return (
+      '<div style="background:rgba(255,255,255,0.04);border-radius:10px;padding:10px;margin-top:8px;border-left:3px solid #ec4899;">' +
+        '<div style="display:flex;justify-content:space-between;font-weight:600;font-size:13px;color:#f9a8d4;">' +
+          '<span>' + v.nome + '</span>' +
+          '<span>' + v.percentualMeta + '% hoje</span>' +
+        '</div>' +
+        '<div style="font-size:12px;color:#e2e8f0;margin-top:4px;">' +
+          'Hoje: <b>' + moedaBR(v.vendidoHoje) + '</b> <span style="color:#94a3b8;">(Meta: ' + moedaBR(v.metaHoje) + ')</span>' +
+        '</div>' +
+        '<div style="font-size:11px;color:#94a3b8;margin-top:2px;">' +
+          'Mês: ' + moedaBR(mVend.acumuladoMes) + ' / ' + moedaBR(mVend.metaMensalTotal) + ' (' + (mVend.percentualAtingido || 0) + '%)' +
+        '</div>' +
+      '</div>'
+    );
+  }).join('');
+
+  hud.innerHTML =
+    '<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(236,72,153,0.3);padding-bottom:8px;">' +
+      '<span style="color:#f472b6;font-weight:700;font-size:12px;letter-spacing:0.5px;">● ORÁCULO • TEMPO REAL (' + d.data + ')</span>' +
+      '<span style="font-size:10px;color:#4ade80;">AUTO</span>' +
+    '</div>' +
+    '<div style="margin-top:10px;">' +
+      '<div style="font-size:11px;color:#94a3b8;">LOJA HOJE (' + d.resumoLoja.qtdVendasTotal + ' vendas)</div>' +
+      '<div style="font-size:20px;font-weight:700;color:#ffffff;">' + moedaBR(d.resumoLoja.vendidoHoje) + '</div>' +
+      '<div style="font-size:11px;color:#cbd5e1;">Meta Hoje: ' + moedaBR(d.resumoLoja.metaHoje) + ' (<b>' + d.resumoLoja.percentualAtingido + '%</b>)</div>' +
+    '</div>' +
+    '<div style="margin-top:10px;padding-top:8px;border-top:1px solid rgba(255,255,255,0.08);">' +
+      '<div style="font-size:11px;color:#94a3b8;">ACUMULADO MÊS (' + m.mesReferencia + ')</div>' +
+      '<div style="font-size:14px;font-weight:600;color:#f8fafc;">' + moedaBR(m.loja.acumuladoMes) + ' <span style="font-size:11px;color:#94a3b8;">/ ' + moedaBR(m.loja.metaMensalTotal) + ' (' + m.loja.percentualAtingido + '%)</span></div>' +
+    '</div>' +
+    vendedorasHtml;
+}
+
+async function sincronizarOraculo() {
+  if (!URL_API_GAS.startsWith('http')) return;
+  try {
+    const resDiario = await fetch(URL_API_GAS + '?acao=relatorio_diario&token=' + encodeURIComponent(TOKEN_API_GAS));
+    const resMensal = await fetch(URL_API_GAS + '?acao=meta_vendas&token=' + encodeURIComponent(TOKEN_API_GAS));
+    const diario = await resDiario.json();
+    const mensal = await resMensal.json();
+
+    if (diario.status === 'ok') cacheOraculo.diario = diario;
+    if (mensal.status === 'ok') cacheOraculo.mensal = mensal;
+    renderizarHudOraculo();
+  } catch (err) {
+    console.error('Erro sincronização Oráculo:', err);
+  }
+}
+
+window.addEventListener('DOMContentLoaded', function() {
+  sincronizarOraculo();
+  setInterval(sincronizarOraculo, 120000);
+  setInterval(renderizarHudOraculo, 400);
+});
+</script>
 </body>
 </html>
