@@ -475,108 +475,9 @@ const AGENTES = {
   pipoca:   { id:'pipoca',   nome:'PIPOCA',   cargo:'SETOR DE TI',           cor:'#f97316', glow:'rgba(249,115,22,0.55)', txtCor:'#ffffff', completedCount: 0, tasks: [false, false, false] }
 };
 
-const URL_API_GAS = 'COLE_SUA_URL_EXEC_DO_GOOGLE_APPS_SCRIPT_AQUI';
-const TOKEN_API_GAS = 'Loja.campos*1';
-let cacheOraculo = { diario: null, mensal: null };
-
-function moedaBR(val) {
-  return (Number(val) || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-}
-function atualizarWidgetOraculo(taskIndex, pctReal) {
-  const groupEl = document.getElementById('widgets-oraculo');
-  if (!groupEl) return;
-  const widgets = groupEl.querySelectorAll('.mini-widget');
-  const card = widgets.item(taskIndex);
-  if (!card) return;
-
-  const pctLimitado = Math.min(100, Math.max(0, Math.round(pctReal || 0)));
-  const bar = card.querySelector('.progress-bar');
-  const footerSpan = card.querySelectorAll('.footer span.pct').item(0);
-
-  if (bar) bar.style.width = pctLimitado + '%';
-  if (footerSpan) footerSpan.textContent = (pctReal || 0).toFixed(1).replace('.', ',') + '%';
-}
-
-async function sincronizarOraculo(forcarAtualizacao = false) {
-  const pre = document.getElementById('pipocaCode');
-  if (!URL_API_GAS.startsWith('http')) return;
-
-  try {
-    if (forcarAtualizacao && pre) {
-      pre.textContent = '[ORÁCULO] Consultando Linx Microvix e Planilha de Metas em tempo real...';
-    }
-
-    const [resDiario, resMensal] = await Promise.all([
-      fetch(`${URL_API_GAS}?acao=relatorio_diario&token=${encodeURIComponent(TOKEN_API_GAS)}`),
-      fetch(`${URL_API_GAS}?acao=meta_vendas&token=${encodeURIComponent(TOKEN_API_GAS)}`)
-    ]);
-
-    const diario = await resDiario.json();
-    const mensal = await resMensal.json();
-
-    if (diario.status === 'ok') {
-      cacheOraculo.diario = diario;
-      const v0 = diario.vendedoras.item ? diario.vendedoras.item(0) : diario.vendedoras.at(0);
-      const pctHoje = diario.resumoLoja.metaHoje > 0
-        ? diario.resumoLoja.percentualAtingido
-        : (v0 ? v0.percentualMeta : 0);
-      atualizarWidgetOraculo(2, pctHoje);
-    }
-
-    if (mensal.status === 'ok') {
-      cacheOraculo.mensal = mensal;
-      const m0 = mensal.vendedoras.at(0);
-      const pctMes = mensal.loja.metaMensalTotal > 0
-        ? mensal.loja.percentualAtingido
-        : (m0 ? m0.percentualAtingido : 0);
-      atualizarWidgetOraculo(0, pctMes);
-    }
-  } catch (err) {
-    console.error('Erro ao sincronizar Oráculo:', err);
-    if (forcarAtualizacao && pre) {
-      pre.textContent = '[ERRO ORÁCULO] Não foi possível conectar à API do Google Apps Script.';
-    }
-  }
-}
-
-function exibirRelatorioNoTerminal(taskIndex) {
-  const pre = document.getElementById('pipocaCode');
-  if (!pre) return;
-
-  if (taskIndex === 0 && cacheOraculo.mensal) {
-    const m = cacheOraculo.mensal;
-    let txt = `=== [ORÁCULO] META DE VENDAS (${m.mesReferencia}) ===\n`;
-    txt += `LOJA GERAL: ${moedaBR(m.loja.acumuladoMes)} / ${moedaBR(m.loja.metaMensalTotal)} (${m.loja.percentualAtingido}%)\n`;
-    txt += `Projeção de Fechamento: ${moedaBR(m.loja.projecaoFechamento)} | Faltam ${m.loja.diasRestantes} dia(s)\n\n`;
-    m.vendedoras.forEach(v => {
-      txt += `• ${v.nome}: ${moedaBR(v.acumuladoMes)} de ${moedaBR(v.metaMensalTotal)} (${v.percentualAtingido}%) | Proj: ${moedaBR(v.projecaoFechamento)}\n`;
-    });
-    pre.textContent = txt;
-    return;
-  }
-
-  if (taskIndex === 2 && cacheOraculo.diario) {
-    const d = cacheOraculo.diario;
-    let txt = `=== [ORÁCULO] RELATÓRIO DIÁRIO (${d.data}) ===\n`;
-    txt += `LOJA HOJE: ${moedaBR(d.resumoLoja.vendidoHoje)} (Meta: ${moedaBR(d.resumoLoja.metaHoje)} | ${d.resumoLoja.percentualAtingido}%)\n`;
-    txt += `Vendas: ${d.resumoLoja.qtdVendasTotal} cupons | Itens: ${d.resumoLoja.itensVendidosTotal}\n\n`;
-    d.vendedoras.forEach(v => {
-      txt += `• ${v.nome}: ${moedaBR(v.vendidoHoje)} (${v.percentualMeta}% da meta) | Ticket: ${moedaBR(v.ticketMedio)}\n`;
-    });
-    pre.textContent = txt;
-    return;
-  }
-}
-
-async function concluirTarefa(agenteId, taskIndex) {
+function concluirTarefa(agenteId, taskIndex) {
   const ag = AGENTES[agenteId];
   if (!ag) return;
-
-  if (agenteId === 'oraculo' && (taskIndex === 0 || taskIndex === 2)) {
-    await sincronizarOraculo(true);
-    exibirRelatorioNoTerminal(taskIndex);
-    return;
-  }
 
   ag.tasks[taskIndex] = !ag.tasks[taskIndex];
   ag.completedCount = ag.tasks.filter(t => t === true).length;
@@ -585,28 +486,16 @@ async function concluirTarefa(agenteId, taskIndex) {
   const groupEl = document.getElementById(`widgets-${agenteId}`);
   if (groupEl) {
     const widgets = groupEl.querySelectorAll('.mini-widget');
-    const card = widgets.item(taskIndex);
-    if (card) {
+    if (widgets[taskIndex]) {
       const isDone = ag.tasks[taskIndex];
-      const bar = card.querySelector('.progress-bar');
-      const footerSpan = card.querySelectorAll('.footer span.pct').item(0);
-
+      const bar = widgets[taskIndex].querySelector('.progress-bar');
+      const footerSpan = widgets[taskIndex].querySelectorAll('.footer span.pct')[0];
+      
       if (bar) bar.style.width = isDone ? '100%' : '0%';
       if (footerSpan) footerSpan.textContent = isDone ? '100%' : '0%';
     }
   }
 
-  const pre = document.getElementById('pipocaCode');
-  if (pre) {
-    pre.textContent = `[SISTEMA] ${ag.nome} -> Tarefa ${taskIndex + 1}: ${ag.tasks[taskIndex] ? 'CONCLUÍDA' : 'EM EXECUÇÃO'}.\nProgresso: ${porcentagem}%`;
-  }
-}
-
-// Carrega os dados reais do Linx automaticamente ao abrir o painel e atualiza a cada 5 minutos
-window.addEventListener('DOMContentLoaded', () => {
-  sincronizarOraculo(false);
-  setInterval(() => sincronizarOraculo(false), 300000);
-});
   const pre = document.getElementById('pipocaCode');
   if (pre) {
     pre.textContent = `[SISTEMA] ${ag.nome} -> Tarefa ${taskIndex + 1}: ${ag.tasks[taskIndex] ? 'CONCLUÍDA' : 'EM EXECUÇÃO'}.\nProgresso: ${porcentagem}%`;
