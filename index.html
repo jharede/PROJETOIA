@@ -1343,14 +1343,14 @@ window.addEventListener('DOMContentLoaded', function() {
 <script>
 (function() {
   const CONSELHEIROS_PALCO = {
-    'Maquiavel':   { arquivo: 'Maquiavel.jpg',   titulo: 'Nicolau Maquiavel',  subtitulo: 'Estratégia Política & Controle de Poder',         cor: '#a78bfa', fundo: 'radial-gradient(circle at 50% 35%, #312e81 0%, #090d16 75%)' },
-    'Da Vinci':    { arquivo: 'Da Vinci.jpg',    titulo: 'Leonardo da Vinci',  subtitulo: 'Inovação, Design & Visão de Futuro',              cor: '#38bdf8', fundo: 'radial-gradient(circle at 50% 35%, #075985 0%, #090d16 75%)' },
-    'Sócrates':    { arquivo: 'Socrates.jpg',    titulo: 'Sócrates',           subtitulo: 'Ética, Verdade & Questionamento Estratégico',     cor: '#facc15', fundo: 'radial-gradient(circle at 50% 35%, #713f12 0%, #090d16 75%)' },
-    'Napoleão':    { arquivo: 'Napoleao.jpg',    titulo: 'Napoleão Bonaparte', subtitulo: 'Execução Rápida, Logística & Conquista',          cor: '#60a5fa', fundo: 'radial-gradient(circle at 50% 35%, #1e3a8a 0%, #090d16 75%)' },
-    'Karl Marx':   { arquivo: 'Karl Max.jpg',    titulo: 'Karl Marx',          subtitulo: 'Equipe, Cultura Interna & Estrutura de Custos',   cor: '#f87171', fundo: 'radial-gradient(circle at 50% 35%, #7f1d1d 0%, #090d16 75%)' },
-    'Júlio César': { arquivo: 'Julio Cesar.jpg', titulo: 'Júlio César',        subtitulo: 'Expansão Comercial, Autoridade & Liderança',      cor: '#fb923c', fundo: 'radial-gradient(circle at 50% 35%, #7c2d12 0%, #090d16 75%)' },
-    'Sun Tzu':     { arquivo: 'Sun Tzu.jpg',     titulo: 'Sun Tzu',            subtitulo: 'A Arte da Guerra • Posicionamento & Vantagem',    cor: '#34d399', fundo: 'radial-gradient(circle at 50% 35%, #064e3b 0%, #090d16 75%)' },
-    'Cleópatra':   { arquivo: 'Cleopatra.jpg',   titulo: 'Cleópatra',          subtitulo: 'Diplomacia Comercial, Luxo & Encantamento VIP',   cor: '#fbbf24', fundo: 'radial-gradient(circle at 50% 35%, #78350f 0%, #090d16 75%)' }
+    'Maquiavel':   { arquivo: 'Maquiavel.jpg',   titulo: 'Nicolau Maquiavel',  subtitulo: 'Estratégia Política & Controle de Poder',         cor: '#a78bfa' },
+    'Da Vinci':    { arquivo: 'Da Vinci.jpg',    titulo: 'Leonardo da Vinci',  subtitulo: 'Inovação, Design & Visão de Futuro',              cor: '#38bdf8' },
+    'Sócrates':    { arquivo: 'Socrates.jpg',    titulo: 'Sócrates',           subtitulo: 'Ética, Verdade & Questionamento Estratégico',     cor: '#facc15' },
+    'Napoleão':    { arquivo: 'Napoleao.jpg',    titulo: 'Napoleão Bonaparte', subtitulo: 'Execução Rápida, Logística & Conquista',          cor: '#60a5fa' },
+    'Karl Marx':   { arquivo: 'Karl Max.jpg',    titulo: 'Karl Marx',          subtitulo: 'Equipe, Cultura Interna & Estrutura de Custos',   cor: '#f87171' },
+    'Júlio César': { arquivo: 'Julio Cesar.jpg', titulo: 'Júlio César',        subtitulo: 'Expansão Comercial, Autoridade & Liderança',      cor: '#fb923c' },
+    'Sun Tzu':     { arquivo: 'Sun Tzu.jpg',     titulo: 'Sun Tzu',            subtitulo: 'A Arte da Guerra • Posicionamento & Vantagem',    cor: '#34d399' },
+    'Cleópatra':   { arquivo: 'Cleopatra.jpg',   titulo: 'Cleópatra',          subtitulo: 'Diplomacia Comercial, Luxo & Encantamento VIP',   cor: '#fbbf24' }
   };
 
   const aliases = {
@@ -1370,17 +1370,14 @@ window.addEventListener('DOMContentLoaded', function() {
   let iniciouFala = false;
   window.palcoConselheiroAtivo = false;
 
+  // Animação cinematográfica 2.5D (respiração natural + inclinação orgânica ao explicar)
   const styleEl = document.createElement('style');
   styleEl.textContent =
-    '@keyframes respirarBusto { 0%, 100% { transform: translateY(0px) scale(1); } 50% { transform: translateY(-4px) scale(1.01); } }' +
-    '@keyframes falarCabeca { 0%, 100% { transform: rotate(0deg) translateY(0px); } 25% { transform: rotate(-2.2deg) translateY(-2px); } 75% { transform: rotate(2.2deg) translateY(-1px); } }' +
-    '@keyframes gesticularBracoEsq { 0%, 100% { transform: rotate(14deg) translateY(0px); } 35% { transform: rotate(-18deg) translateY(-14px); } 70% { transform: rotate(4deg) translateY(-4px); } }' +
-    '@keyframes gesticularBracoDir { 0%, 100% { transform: rotate(-14deg) translateY(0px); } 40% { transform: rotate(22deg) translateY(-18px); } 75% { transform: rotate(-4deg) translateY(-5px); } }' +
+    '@keyframes retratoRespirar { 0%, 100% { transform: scale(1.02) translateY(0px); } 50% { transform: scale(1.045) translateY(-6px); } }' +
+    '@keyframes retratoExplicar { 0%, 100% { transform: scale(1.04) rotate(0deg) translateY(-2px); } 25% { transform: scale(1.06) rotate(-1.1deg) translateY(-7px); } 60% { transform: scale(1.055) rotate(1.1deg) translateY(-5px); } }' +
     '@keyframes pulsarOnda { 0%, 100% { transform: scaleY(0.35); } 50% { transform: scaleY(1); } }' +
-    '.busto-animado { animation: respirarBusto 3.6s ease-in-out infinite; transform-origin: bottom center; }' +
-    '.falando-ativo .cabeca-gesto { animation: falarCabeca 1.6s ease-in-out infinite; transform-origin: bottom center; }' +
-    '.falando-ativo .braco-esq { animation: gesticularBracoEsq 1.8s ease-in-out infinite; transform-origin: top center; }' +
-    '.falando-ativo .braco-dir { animation: gesticularBracoDir 1.5s ease-in-out infinite; transform-origin: top center; }';
+    '.retrato-vivo { animation: retratoRespirar 4s ease-in-out infinite; transform-origin: center bottom; transition: filter 0.3s ease; }' +
+    '.retrato-vivo.falando-ativo { animation: retratoExplicar 2.2s ease-in-out infinite; }';
   document.head.appendChild(styleEl);
 
   function definirMicrofoneBloqueado(bloquear) {
@@ -1430,24 +1427,24 @@ window.addEventListener('DOMContentLoaded', function() {
     if (!palco) {
       palco = document.createElement('div');
       palco.id = 'palco-conselheiro-nexus';
-      palco.style.cssText = 'position:fixed;inset:0;z-index:9000;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;overflow:hidden;font-family:sans-serif;';
+      palco.style.cssText = 'position:fixed;inset:0;z-index:9000;background:radial-gradient(circle at 50% 42%, #1e293b 0%, #060911 85%);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;overflow:hidden;font-family:sans-serif;';
       document.body.appendChild(palco);
     }
 
-    palco.style.background = info.fundo;
     palco.style.display = 'flex';
     palco.innerHTML = '';
 
+    // 1. Cabeçalho limpo no topo
     const topo = document.createElement('div');
     topo.style.cssText = 'position:absolute;top:24px;text-align:center;z-index:10;padding:0 20px;';
 
     const badge = document.createElement('div');
-    badge.style.cssText = 'display:inline-block;padding:4px 14px;border-radius:999px;background:rgba(255,255,255,0.08);border:1px solid ' + info.cor + ';color:' + info.cor + ';font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;';
+    badge.style.cssText = 'display:inline-block;padding:4px 14px;border-radius:999px;background:rgba(15,23,42,0.75);border:1px solid ' + info.cor + ';color:' + info.cor + ';font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;';
     badge.textContent = 'CONSELHO HISTÓRICO • NEXUS';
     topo.appendChild(badge);
 
     const h1 = document.createElement('h1');
-    h1.style.cssText = 'margin:8px 0 4px;font-size:30px;color:#ffffff;text-shadow:0 4px 20px rgba(0,0,0,0.6);';
+    h1.style.cssText = 'margin:8px 0 4px;font-size:30px;color:#ffffff;text-shadow:0 4px 20px rgba(0,0,0,0.8);';
     h1.textContent = info.titulo;
     topo.appendChild(h1);
 
@@ -1457,109 +1454,77 @@ window.addEventListener('DOMContentLoaded', function() {
     topo.appendChild(sub);
     palco.appendChild(topo);
 
+    // 2. Retrato Fotorrealista de Estúdio (igual ao estilo das fotos 2 e 3)
+    const molduraRetrato = document.createElement('div');
+    molduraRetrato.style.cssText = 'position:relative;width:460px;max-width:94vw;height:74vh;max-height:620px;border-radius:24px 24px 0 0;overflow:hidden;box-shadow:0 0 60px ' + info.cor + '33;border-top:2px solid ' + info.cor + '88;border-left:1px solid rgba(255,255,255,0.12);border-right:1px solid rgba(255,255,255,0.12);display:flex;align-items:flex-end;justify-content:center;background:#0f172a;';
+
+    const imgRetrato = document.createElement('img');
+    imgRetrato.id = 'img-retrato-vivo';
+    imgRetrato.className = 'retrato-vivo falando-ativo';
+    imgRetrato.src = urlFoto;
+    imgRetrato.alt = info.titulo;
+    imgRetrato.style.cssText = 'width:100%;height:100%;object-fit:cover;object-position:center top;display:block;';
+    molduraRetrato.appendChild(imgRetrato);
+
+    // Degradê suave na base para integrar com o rodapé
+    const degradeBase = document.createElement('div');
+    degradeBase.style.cssText = 'position:absolute;inset:0;background:linear-gradient(180deg, transparent 62%, rgba(6,9,17,0.92) 100%);pointer-events:none;';
+    molduraRetrato.appendChild(degradeBase);
+
+    // Ondas vocais discretas na base do retrato
     const ondas = document.createElement('div');
-    ondas.style.cssText = 'position:absolute;top:132px;display:flex;align-items:center;gap:6px;height:32px;z-index:10;';
-    const alturas = new Array(24, 32, 20, 30, 22);
+    ondas.style.cssText = 'position:absolute;bottom:56px;display:flex;align-items:center;gap:6px;height:26px;z-index:10;';
+    const alturas = new Array(18, 26, 14, 24, 16);
     alturas.forEach(function(h, idx) {
       const bar = document.createElement('span');
-      bar.style.cssText = 'width:5px;height:' + h + 'px;background:' + info.cor + ';border-radius:4px;animation:pulsarOnda 0.6s infinite ' + (idx * 0.12) + 's;';
+      bar.style.cssText = 'width:4px;height:' + h + 'px;background:' + info.cor + ';border-radius:4px;animation:pulsarOnda 0.55s infinite ' + (idx * 0.12) + 's;';
       ondas.appendChild(bar);
     });
-    palco.appendChild(ondas);
+    molduraRetrato.appendChild(ondas);
 
-    const personagem = document.createElement('div');
-    personagem.id = 'personagem-palco';
-    personagem.className = 'busto-animado falando-ativo';
-    personagem.style.cssText = 'position:relative;width:440px;max-width:96vw;height:445px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;filter:drop-shadow(0 22px 45px rgba(0,0,0,0.85));';
+    palco.appendChild(molduraRetrato);
 
-    const cabeca = document.createElement('div');
-    cabeca.className = 'cabeca-gesto';
-    cabeca.style.cssText = 'width:172px;height:172px;border-radius:50%;overflow:hidden;border:4px solid ' + info.cor + ';box-shadow:0 0 35px ' + info.cor + '77;z-index:5;background:#0f172a;margin-bottom:-24px;';
-    const foto = document.createElement('img');
-    foto.src = urlFoto;
-    foto.alt = info.titulo;
-    foto.style.cssText = 'width:100%;height:100%;object-fit:cover;object-position:center top;display:block;';
-    cabeca.appendChild(foto);
-    personagem.appendChild(cabeca);
+    // 3. Rodapé discreto
+    const rodape = document.createElement('div');
+    rodape.style.cssText = 'position:absolute;bottom:14px;background:rgba(15,23,42,0.92);border:1px solid rgba(255,255,255,0.15);padding:6px 16px;border-radius:999px;font-size:12px;color:#e2e8f0;z-index:10;';
+    rodape.textContent = '🔇 Microfone bloqueado enquanto o conselheiro responde';
+    palco.appendChild(rodape);
 
-    const corpoWrap = document.createElement('div');
-    corpoWrap.style.cssText = 'position:relative;width:420px;height:275px;display:flex;justify-content:center;align-items:flex-end;z-index:3;';
+    if (timerMonitorFala) clearInterval(timerMonitorFala);
+    const inicioTimestamp = Date.now();
+    timerMonitorFala = setInterval(function() {
+      const estaFalandoAgora = (typeof falando !== 'undefined' && falando === true);
+      if (estaFalandoAgora) {
+        iniciouFala = true;
+        imgRetrato.classList.add('falando-ativo');
+      } else if (iniciouFala) {
+        imgRetrato.classList.remove('falando-ativo');
+      }
 
-    const bracoEsq = document.createElement('div');
-    bracoEsq.className = 'braco-esq';
-    bracoEsq.style.cssText = 'position:absolute;left:36px;top:24px;width:54px;height:190px;background:linear-gradient(180deg, #1e293b 0%, #0f172a 100%);border:2px solid ' + info.cor + '88;border-radius:32px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:8px;z-index:4;';
-    const punhoEsq = document.createElement('div');
-    punhoEsq.style.cssText = 'width:42px;height:12px;background:' + info.cor + ';border-radius:6px;margin-bottom:4px;';
-    const maoEsq = document.createElement('div');
-    maoEsq.style.cssText = 'width:38px;height:36px;background:#e2b49a;border-radius:14px 14px 18px 18px;';
-    bracoEsq.appendChild(punhoEsq);
-    bracoEsq.appendChild(maoEsq);
-    corpoWrap.appendChild(bracoEsq);
+      const tempoDecorrido = Date.now() - inicioTimestamp;
+      if ((iniciouFala && !estaFalandoAgora && tempoDecorrido > 2000) || tempoDecorrido > 28000) {
+        clearInterval(timerMonitorFala);
+        setTimeout(fecharPalcoConselheiro, 1200);
+      }
+    }, 300);
+  }
 
-    const bracoDir = document.createElement('div');
-    bracoDir.className = 'braco-dir';
-bracoDir.style.cssText = 'position:absolute;right:36px;top:24px;width:54px;height:190px;background:linear-gradient(180deg, #1e293b 0%, #0f172a 100%);border:2px solid ' + info.cor + '88;border-radius:32px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:8px;z-index:4;';
-const punhoDir = document.createElement('div');
-punhoDir.style.cssText = 'width:42px;height:12px;background:' + info.cor + ';border-radius:6px;margin-bottom:4px;';
-const maoDir = document.createElement('div');
-maoDir.style.cssText = 'width:38px;height:36px;background:#e2b49a;border-radius:14px 14px 18px 18px;';
-bracoDir.appendChild(punhoDir);
-bracoDir.appendChild(maoDir);
-corpoWrap.appendChild(bracoDir);
-const tronco = document.createElement('div');
-tronco.style.cssText = 'position:relative;width:300px;height:270px;background:linear-gradient(180deg, #1e293b 0%, #090d16 100%);border-radius:125px 125px 0 0;border-top:5px solid ' + info.cor + ';border-left:2px solid rgba(255,255,255,0.14);border-right:2px solid rgba(255,255,255,0.14);z-index:2;display:flex;flex-direction:column;align-items:center;overflow:hidden;';
-const manto = document.createElement('div');
-manto.style.cssText = 'position:absolute;top:-20px;left:-30px;width:210px;height:310px;background:linear-gradient(135deg, ' + info.cor + '55 0%, ' + info.cor + '11 70%, transparent 100%);transform:rotate(-22deg);border-right:3px solid ' + info.cor + ';';
-tronco.appendChild(manto);
-const medalhao = document.createElement('div');
-medalhao.style.cssText = 'margin-top:46px;width:34px;height:34px;border-radius:50%;border:3px solid ' + info.cor + ';background:radial-gradient(circle, ' + info.cor + ' 0%, #0f172a 80%);box-shadow:0 0 18px ' + info.cor + ';z-index:3;';
-tronco.appendChild(medalhao);
-const cinto = document.createElement('div');
-cinto.style.cssText = 'position:absolute;bottom:52px;width:100%;height:20px;background:rgba(0,0,0,0.55);border-top:2px solid ' + info.cor + ';border-bottom:2px solid ' + info.cor + ';display:flex;align-items:center;justify-content:center;z-index:3;';
-const fivela = document.createElement('div');
-fivela.style.cssText = 'width:40px;height:26px;border:3px solid ' + info.cor + ';border-radius:5px;background:#090d16;';
-cinto.appendChild(fivela);
-tronco.appendChild(cinto);
-corpoWrap.appendChild(tronco);
-personagem.appendChild(corpoWrap);
-palco.appendChild(personagem);
-const rodape = document.createElement('div');
-rodape.style.cssText = 'position:absolute;bottom:14px;background:rgba(15,23,42,0.9);border:1px solid rgba(255,255,255,0.15);padding:7px 16px;border-radius:999px;font-size:12px;color:#e2e8f0;z-index:10;';
-rodape.textContent = '🔇 Microfone bloqueado enquanto o conselheiro responde';
-palco.appendChild(rodape);
-if (timerMonitorFala) clearInterval(timerMonitorFala);
-const inicioTimestamp = Date.now();
-timerMonitorFala = setInterval(function() {
-const estaFalandoAgora = (typeof falando !== 'undefined' && falando === true);
-if (estaFalandoAgora) {
-iniciouFala = true;
-personagem.classList.add('falando-ativo');
-} else if (iniciouFala) {
-personagem.classList.remove('falando-ativo');
-}
-const tempoDecorrido = Date.now() - inicioTimestamp;
-if ((iniciouFala && !estaFalandoAgora && tempoDecorrido > 2000) || tempoDecorrido > 28000) {
-clearInterval(timerMonitorFala);
-setTimeout(fecharPalcoConselheiro, 1200);
-}
-}, 300);
-}
-const entrarFocoAnterior = window.entrarFoco;
-window.entrarFoco = function(chave) {
-if (typeof entrarFocoAnterior === 'function') entrarFocoAnterior(chave);
-const id = chave.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-if (id === 'nexus' && typeof ativo !== 'undefined' && ativo && typeof ws !== 'undefined' && ws && ws.readyState === WebSocket.OPEN) {
-ws.send(JSON.stringify({
-clientContent: {
-turns: new Array({
-role: 'user',
-parts: new Array({ text: '[Sistema: O usuário entrou agora na sala do NEXUS. Para a próxima pergunta ou demanda dele, você DEVE obrigatoriamente executar convocar_conselheiro(conselheiro) escolhendo o conselheiro histórico ideal antes de emitir qualquer áudio.]' })
-}),
-turnComplete: false
-}
-}));
-}
-};
+  const entrarFocoAnterior = window.entrarFoco;
+  window.entrarFoco = function(chave) {
+    if (typeof entrarFocoAnterior === 'function') entrarFocoAnterior(chave);
+    const id = chave.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    if (id === 'nexus' && typeof ativo !== 'undefined' && ativo && typeof ws !== 'undefined' && ws && ws.readyState === WebSocket.OPEN) {
+      ws.send(JSON.stringify({
+        clientContent: {
+          turns: new Array({
+            role: 'user',
+            parts: new Array({ text: '[Sistema: O usuário entrou agora na sala do NEXUS. Para a próxima pergunta ou demanda dele, você DEVE obrigatoriamente executar convocar_conselheiro(conselheiro) escolhendo o conselheiro histórico ideal antes de emitir qualquer áudio.]' })
+          }),
+          turnComplete: false
+        }
+      }));
+    }
+  };
 window.abrirPalcoConselheiro = abrirPalcoConselheiro;
 })();
 </script>
