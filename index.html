@@ -1143,10 +1143,8 @@ setInterval(() => {
   }
 }, 100);
 </script>
-// =========================================================================
-// SUBSTITUIÇÃO AUTOMÁTICA DOS SVGs PELAS FOTOS REAIS NOS CARDS DO NEXUS
-// =========================================================================
-window.addEventListener('DOMContentLoaded', () => {
+ <script>
+window.addEventListener('DOMContentLoaded', function() {
   const fotosConselheiros = {
     'Maquiavel':   'Maquiavel.jpg',
     'Da Vinci':    'Da Vinci.jpg',
@@ -1163,7 +1161,7 @@ window.addEventListener('DOMContentLoaded', () => {
     'Cleopatra':   'Cleopatra.jpg'
   };
 
-  document.querySelectorAll('.conselheiro-card').forEach(card => {
+  document.querySelectorAll('.conselheiro-card').forEach(function(card) {
     const nameEl = card.querySelector('.name');
     if (!nameEl) return;
 
@@ -1173,22 +1171,31 @@ window.addEventListener('DOMContentLoaded', () => {
 
     const urlFoto = './' + encodeURIComponent(arquivoFoto);
 
-    // 1. Troca o desenho SVG do banner pela foto real centralizada no rosto
     const banner = card.querySelector('.banner');
     if (banner) {
       banner.style.padding = '0';
       banner.style.overflow = 'hidden';
-      banner.innerHTML = `<img src="${urlFoto}" alt="${nomeTexto}" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;">`;
+      banner.innerHTML = '';
+      const imgBanner = document.createElement('img');
+      imgBanner.src = urlFoto;
+      imgBanner.alt = nomeTexto;
+      imgBanner.style.cssText = 'width:100%;height:100%;object-fit:cover;object-position:center top;display:block;';
+      banner.appendChild(imgBanner);
     }
 
-    // 2. Troca o emoji do pequeno avatar circular pela mesma foto
     const avatar = card.querySelector('.avatar');
     if (avatar) {
       avatar.style.overflow = 'hidden';
       avatar.style.padding = '0';
-      avatar.innerHTML = `<img src="${urlFoto}" alt="${nomeTexto}" style="width:100%;height:100%;object-fit:cover;object-position:center top;border-radius:50%;display:block;">`;
+      avatar.innerHTML = '';
+      const imgAvatar = document.createElement('img');
+      imgAvatar.src = urlFoto;
+      imgAvatar.alt = nomeTexto;
+      imgAvatar.style.cssText = 'width:100%;height:100%;object-fit:cover;object-position:center top;border-radius:50%;display:block;';
+      avatar.appendChild(imgAvatar);
     }
   });
 });
+</script>
 </body>
 </html>
