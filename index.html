@@ -1096,10 +1096,17 @@ document.getElementById('btnVoz').onclick = async () => {
 
     if (res.serverContent?.modelTurn?.parts) {
       for (const p of res.serverContent.modelTurn.parts) {
-        if (p.inlineData?.mimeType?.startsWith('audio/pcm')) tocarAudio(p.inlineData.data);
+        if (p.inlineData?.mimeType?.startsWith('audio/pcm')) {
+          // Gatilho automático de segurança: se está no NEXUS e o palco 3D ainda não abriu, abre agora!
+          if (modo === 'foco' && agenteFoco === 'nexus' && !window.palcoConselheiroAtivo && typeof window.abrirPalcoConselheiro === 'function') {
+            const lista = ['Sócrates', 'Maquiavel', 'Da Vinci', 'Sun Tzu', 'Napoleão', 'Júlio César', 'Cleópatra', 'Karl Marx'];
+            const escolhidoAuto = window.ultimoConselheiroPedido || lista[Math.floor(Math.random() * lista.length)];
+            window.abrirPalcoConselheiro(escolhidoAuto);
+          }
+          tocarAudio(p.inlineData.data);
+        }
       }
     }
-  };
 
   ws.onerror = (err) => {
     document.getElementById('statusTxt').textContent = 'Erro de conexão • Verifique API Key';
@@ -1715,6 +1722,26 @@ turnComplete: false
 }));
 }
 };
+   document.querySelectorAll('.conselheiro-card').forEach(function(card) {
+    card.style.cursor = 'pointer';
+    card.onclick = function() {
+      const nameEl = card.querySelector('.name');
+      const nome = nameEl ? nameEl.textContent.trim() : 'Sócrates';
+      window.ultimoConselheiroPedido = nome;
+      abrirPalcoConselheiro(nome);
+      if (typeof ativo !== 'undefined' && ativo && typeof ws !== 'undefined' && ws && ws.readyState === WebSocket.OPEN) {
+        ws.send(JSON.stringify({
+          clientContent: {
+            turns: new Array({
+              role: 'user',
+              parts: new Array({ text: '[Sistema: O usuário escolheu diretamente ' + nome + '. Assuma AGORA 100% a voz, a personalidade e a sabedoria histórica de ' + nome + ' no século 21, apresente-se e responda como ' + nome + '.]' })
+            }),
+            turnComplete: true
+          }
+        }));
+      }
+    };
+  });
 window.abrirPalcoConselheiro = abrirPalcoConselheiro;
 }
 
