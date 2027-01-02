@@ -1088,16 +1088,15 @@ document.getElementById('btnVoz').onclick = async () => {
                   turnComplete: true
                 }
               }));
-            }
+       
           }, 250);
         }
       }
     }
 
-    if (res.serverContent?.modelTurn?.parts) {
+   if (res.serverContent?.modelTurn?.parts) {
       for (const p of res.serverContent.modelTurn.parts) {
         if (p.inlineData?.mimeType?.startsWith('audio/pcm')) {
-          // Gatilho automático de segurança: se está no NEXUS e o palco 3D ainda não abriu, abre agora!
           if (modo === 'foco' && agenteFoco === 'nexus' && !window.palcoConselheiroAtivo && typeof window.abrirPalcoConselheiro === 'function') {
             const lista = ['Sócrates', 'Maquiavel', 'Da Vinci', 'Sun Tzu', 'Napoleão', 'Júlio César', 'Cleópatra', 'Karl Marx'];
             const escolhidoAuto = window.ultimoConselheiroPedido || lista[Math.floor(Math.random() * lista.length)];
@@ -1107,7 +1106,7 @@ document.getElementById('btnVoz').onclick = async () => {
         }
       }
     }
-
+  };
   ws.onerror = (err) => {
     document.getElementById('statusTxt').textContent = 'Erro de conexão • Verifique API Key';
     parar(true);
@@ -1360,9 +1359,7 @@ window.addEventListener('DOMContentLoaded', function() {
   setInterval(renderizarHudOraculo, 400);
 });
 </script>
-
-<script>
-(function() {
+ 
 <script>
 (function() {
   function iniciarMotor3D() {
