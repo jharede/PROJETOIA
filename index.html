@@ -1356,7 +1356,8 @@ window.addEventListener('DOMContentLoaded', function() {
 
 <script>
 (function() {
-  // Carrega a biblioteca Three.js 3D oficialmente sem risco de corte de URL
+<script>
+(function() {
   function iniciarMotor3D() {
     const PERFIS_3D = {
       'Maquiavel':   { arquivo: 'Maquiavel.jpg',   titulo: 'Nicolau Maquiavel',  subtitulo: 'Estratégia Política & Controle de Poder',       cor: 0xa78bfa, corHex: '#a78bfa', pele: 0xf1c29b, roupa1: 0x1e1b4b, roupa2: 0x5b21b6, tipo: 'maquiavel' },
@@ -1368,19 +1369,6 @@ window.addEventListener('DOMContentLoaded', function() {
       'Sun Tzu':     { arquivo: 'Sun Tzu.jpg',     titulo: 'Sun Tzu',            subtitulo: 'A Arte da Guerra • Posicionamento & Vantagem',  cor: 0x34d399, corHex: '#34d399', pele: 0xecc198, roupa1: 0x064e3b, roupa2: 0x10b981, tipo: 'suntzu' },
       'Cleópatra':   { arquivo: 'Cleopatra.jpg',   titulo: 'Cleópatra',          subtitulo: 'Diplomacia Comercial, Luxo & Encantamento VIP', cor: 0xfbbf24, corHex: '#fbbf24', pele: 0xdfa67b, roupa1: 0xf8fafc, roupa2: 0x0284c7, tipo: 'cleopatra' }
     };
-<script>
-(function() {
-  const PERFIS_3D = {
-    'Maquiavel':   { arquivo: 'Maquiavel.jpg',   titulo: 'Nicolau Maquiavel',  subtitulo: 'Estratégia Política & Controle de Poder',       cor: 0xa78bfa, corHex: '#a78bfa', pele: 0xf1c29b, roupa1: 0x1e1b4b, roupa2: 0x5b21b6, tipo: 'maquiavel' },
-    'Da Vinci':    { arquivo: 'Da Vinci.jpg',    titulo: 'Leonardo da Vinci',  subtitulo: 'Inovação, Design & Visão de Futuro',            cor: 0x38bdf8, corHex: '#38bdf8', pele: 0xf3cbb0, roupa1: 0x0c4a6e, roupa2: 0x0284c7, tipo: 'davinci' },
-    'Sócrates':    { arquivo: 'Socrates.jpg',    titulo: 'Sócrates',           subtitulo: 'Ética, Verdade & Questionamento Estratégico',   cor: 0xfacc15, corHex: '#facc15', pele: 0xeab68d, roupa1: 0xf8fafc, roupa2: 0xd97706, tipo: 'socrates' },
-    'Napoleão':    { arquivo: 'Napoleao.jpg',    titulo: 'Napoleão Bonaparte', subtitulo: 'Execução Rápida, Logística & Conquista',        cor: 0x60a5fa, corHex: '#60a5fa', pele: 0xf2c6a0, roupa1: 0x172554, roupa2: 0xdc2626, tipo: 'napoleao' },
-    'Karl Marx':   { arquivo: 'Karl Max.jpg',    titulo: 'Karl Marx',          subtitulo: 'Equipe, Cultura Interna & Estrutura de Custos', cor: 0xf87171, corHex: '#f87171', pele: 0xefc09e, roupa1: 0x1f2937, roupa2: 0x991b1b, tipo: 'marx' },
-    'Júlio César': { arquivo: 'Julio Cesar.jpg', titulo: 'Júlio César',        subtitulo: 'Expansão Comercial, Autoridade & Liderança',    cor: 0xfb923c, corHex: '#fb923c', pele: 0xeab58b, roupa1: 0x991b1b, roupa2: 0xf59e0b, tipo: 'cesar' },
-    'Sun Tzu':     { arquivo: 'Sun Tzu.jpg',     titulo: 'Sun Tzu',            subtitulo: 'A Arte da Guerra • Posicionamento & Vantagem',  cor: 0x34d399, corHex: '#34d399', pele: 0xecc198, roupa1: 0x064e3b, roupa2: 0x10b981, tipo: 'suntzu' },
-    'Cleópatra':   { arquivo: 'Cleopatra.jpg',   titulo: 'Cleópatra',          subtitulo: 'Diplomacia Comercial, Luxo & Encantamento VIP', cor: 0xfbbf24, corHex: '#fbbf24', pele: 0xdfa67b, roupa1: 0xf8fafc, roupa2: 0x0284c7, tipo: 'cleopatra' }
-  };
-
   const aliases = {
     'socrates': 'Sócrates', 'napoleao': 'Napoleão', 'karl max': 'Karl Marx', 'karl marx': 'Karl Marx',
     'julio cesar': 'Júlio César', 'cleopatra': 'Cleópatra', 'maquiavel': 'Maquiavel',
